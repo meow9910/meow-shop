@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ວາງແຜນເງິນເດືອນ ແລະ ລາຍຈ່າຍປະຈຳເດືອນ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
+      --safe: #16a34a;
+      --safe-light: #f0fdf4;
+      --warn: #d97706;
+      --warn-light: #fffbeb;
+      --over: #dc2626;
+      --over-light: #fef2f2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Lao', 'Phetsarath OT', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* ແຖບຫົວຂໍ້ດ້ານເທິງ */
+    .topbar {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 118, 110, 0.2);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .month-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .month-bar label {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .month-bar input[type="month"] {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .btn-top {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-top:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
+    /* ກາດສະຫຼຸບເງິນເດືອນ */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .summary-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .summary-value {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .summary-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .summary-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      background: var(--primary-light);
+      flex-shrink: 0;
+    }
+
+    /* ແຖບວັດສັດສ່ວນການໃຊ້ເງິນເດືອນ */
+    .budget-progress-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .budget-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .progress-bg {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--safe);
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* ໂຄງສ້າງຫຼັກ 2 ຖັນ */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      font-size: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+    }
+
+    .row-inline {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-dark {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--over);
+      border: 1px solid #fecaca;
+    }
+
+    /* ສະຫຼຸບໝວດໝູ່ */
+    .cat-item {
+      margin-bottom: 10px;
+    }
+
+    .cat-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .cat-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cat-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    /* ຕາຕະລາງລາຍຈ່າຍ */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 11px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-fixed {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-daily {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .amount-expense {
+      color: var(--over);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ແຖບຫົວຂໍ້ດ້ານເທິງ -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">💳</div>
+        <div>
+          <h1>ວາງແຜນເງິນເດືອນ & ລາຍຈ່າຍ</h1>
+          <p>ຄິດໄລ່ເງິນເດືອນ ລົບລາຍຈ່າຍລະຫວ່າງເດືອນ ຈົນຮອດສິ້ນເດືອນ (₭)</p>
+        </div>
+      </div>
+
+      <div class="month-bar">
+        <label for="selected-month">📅 ເລືອກເດືອນ:</label>
+        <input type="month" id="selected-month" onchange="onMonthChange()" />
+        <button class="btn-top" onclick="exportMonthCSV()">📊 Export CSV</button>
+        <button class="btn-top" onclick="backupAll()">💾 ສຳຮອງ</button>
+        <button class="btn-top" onclick="document.getElementById('restore-file').click()">📂 ກູ້ຄືນ</button>
+        <input type="file" id="restore-file" accept=".json" style="display:none" onchange="restoreAll(event)" />
+        <button class="btn-top" onclick="loadDemoMonth()">🔄 ຕົວຢ່າງ</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- ກາດສະຫຼຸບ 4 ຊ່ອງ -->
+    <section class="summary-grid">
+      <div class="summary-card">
+        <div>
+          <div class="summary-label">ເງິນເດືອນທີ່ໄດ້ຮັບ</div>
+          <div class="summary-value" id="card-salary" style="color: var(--primary);">0 ₭</div>
+          <div class="summary-sub" id="card-month-label">ປະຈຳເດືອນ -</div>
+        </div>
+        <div class="summary-icon">💵</div>
+      </div>
+
+      <div class="summary-card">
+        <div>
+          <div class="summary-label">ໃຊ້ຈ່າຍໄປແລ້ວ</div>
+          <div class="summary-value" id="card-spent" style="color: var(--over);">0 ₭</div>
+          <div class="summary-sub" id="card-spent-pct">ຄິດເປັນ 0% ຂອງເງິນເດືອນ</div>
+        </div>
+        <div class="summary-icon" style="background: var(--over-light);">🧾</div>
+      </div>
+
+      <div class="summary-card">
+        <div>
+          <div class="summary-label">ເງິນເຫຼືອສຸດທິ (ສິ້ນເດືອນ)</div>
+          <div class="summary-value" id="card-remaining" style="color: var(--safe);">0 ₭</div>
+          <div class="summary-sub" id="card-status-text">ຢູ່ໃນງົບປະມານ</div>
+        </div>
+        <div class="summary-icon" style="background: var(--safe-light);">💰</div>
+      </div>
+
+      <div class="summary-card">
+        <div>
+          <div class="summary-label">ສະເລ່ຍໃຊ້ໄດ້ຕໍ່ມື້</div>
+          <div class="summary-value" id="card-daily-avg">0 ₭/ມື້</div>
+          <div class="summary-sub" id="card-days-note">ຄິດຈາກຈຳນວນມື້ໃນເດືອນ</div>
+        </div>
+        <div class="summary-icon">⏳</div>
+      </div>
+    </section>
+
+    <!-- ແຖບວັດສັດສ່ວນການໃຊ້ເງິນເດືອນ -->
+    <section class="budget-progress-card">
+      <div class="budget-header">
+        <span id="progress-title">ສະຖານະການໃຊ້ເງິນເດືອນ: 0%</span>
+        <span id="progress-detail">ຍັງບໍ່ໄດ້ຕັ້ງເງິນເດືອນ</span>
+      </div>
+      <div class="progress-bg">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- ຝັ່ງຊ້າຍ: ຕັ້ງເງິນເດືອນ + ຟອມບັນທຶກລາຍຈ່າຍ + ສະຫຼຸບໝວດໝູ່ -->
+      <div>
+        <!-- ກ່ອງຕັ້ງເງິນເດືອນ -->
+        <div class="card">
+          <h3>💼 1. ເງິນເດືອນຂອງເດືອນນີ້</h3>
+          <form onsubmit="saveSalary(event)">
+            <div class="form-group">
+              <label for="salary-input">ຈຳນວນເງິນເດືອນ (₭)</label>
+              <div class="row-inline">
+                <input type="number" id="salary-input" class="input-field" min="0" step="any" placeholder="ເຊັ່ນ: 3500000" required />
+                <button type="submit" class="btn btn-dark" style="white-space: nowrap;">ບັນທຶກ</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- ກ່ອງບັນທຶກລາຍຈ່າຍລະຫວ່າງເດືອນ -->
+        <div class="card">
+          <h3 id="expense-form-title">🛒 2. ບັນທຶກລາຍການທີ່ໃຊ້ໄປ</h3>
+          <form onsubmit="saveExpense(event)">
+            <input type="hidden" id="edit-exp-id" />
+
+            <div class="form-group">
+              <label for="exp-type">ປະເພດລາຍຈ່າຍ</label>
+              <select id="exp-type" class="input-field" onchange="updateCategoryOptions()">
+                <option value="daily">ລາຍຈ່າຍປະຈຳວັນ (ກິນ, ຢູ່, ທ່ຽວ)</option>
+                <option value="fixed">ລາຍຈ່າຍຄົງທີ່ / ພາລະຜູກພັນ (ຄ່າເຊົ່າ, ຄ່ານ້ຳ-ໄຟ, ຜ່ອນ)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="exp-category">ໝວດໝູ່ *</label>
+              <select id="exp-category" class="input-field"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="exp-amount">ຈຳນວນເງິນທີ່ຈ່າຍ (₭) *</label>
+              <input type="number" id="exp-amount" class="input-field" min="1" step="any" placeholder="ເຊັ່ນ: 35000" required />
+            </div>
+
+            <div class="form-group">
+              <label for="exp-date">ວັນທີໃຊ້ຈ່າຍ *</label>
+              <input type="date" id="exp-date" class="input-field" required />
+            </div>
+
+            <div class="form-group">
+              <label for="exp-note">ລາຍລະອຽດ / ໃຊ້ຄ່າຫຍັງ</label>
+              <input type="text" id="exp-note" class="input-field" placeholder="ເຊັ່ນ: ຄ່າເຂົ້າເຊົ້າ-ແລງ, ຄ່ານ້ຳມັນລົດ..." />
+            </div>
+
+            <div class="row-inline" style="margin-top: 14px;">
+              <button type="submit" id="exp-submit-btn" class="btn btn-primary" style="flex: 1;">+ ເພີ່ມລາຍຈ່າຍ</button>
+              <button type="button" id="exp-cancel-btn" class="btn btn-outline" style="display: none;" onclick="cancelEditExpense()">ຍົກເລີກ</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ສະຫຼຸບຕາມໝວດໝູ່ -->
+        <div class="card">
+          <h3>📊 ສະຫຼຸບການໃຊ້ເງິນຕາມໝວດໝູ່</h3>
+          <div id="category-summary"></div>
+        </div>
+      </div>
+
+      <!-- ຝັ່ງຂວາ: ຕາຕະລາງລາຍການທີ່ໃຊ້ໄປທັງໝົດຂອງເດືອນ -->
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h2 style="margin: 0;">📋 ລາຍການໃຊ້ຈ່າຍໃນເດືອນນີ້</h2>
+          <span id="expense-count" style="font-size: 12px; color: var(--muted);">0 ລາຍການ</span>
+        </div>
+
+        <div class="filter-row">
+          <input type="text" id="search-exp" class="input-field" style="flex: 2; min-width: 180px;" placeholder="🔍 ຄົ້ນຫາໝວດໝູ່ ຫຼື ລາຍລະອຽດ..." oninput="renderExpenses()" />
+          <select id="filter-exp-type" class="input-field" style="flex: 1; min-width: 150px;" onchange="renderExpenses()">
+            <option value="all">ທຸກປະເພດ</option>
+            <option value="daily">ລາຍຈ່າຍປະຈຳວັນ</option>
+            <option value="fixed">ລາຍຈ່າຍຄົງທີ່</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ວັນທີ</th>
+                <th>ປະເພດ</th>
+                <th>ໝວດໝູ່</th>
+                <th>ລາຍລະອຽດ</th>
+                <th>ຈຳນວນເງິນ</th>
+                <th>ຈັດການ</th>
+              </tr>
+            </thead>
+            <tbody id="expense-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const categoriesByType = {
+      daily: [
+        "ຄ່າອາຫານ & ເຄື່ອງດື່ມ",
+        "ຄ່າເດີນທາງ / ນ້ຳມັນ",
+        "ຂອງໃຊ້ສ່ວນຕົວ",
+        "ຄ່າສັງຄົມ / ທ່ຽວພັກຜ່ອນ",
+        "ລາຍຈ່າຍປະຈຳວັນອື່ນໆ"
+      ],
+      fixed: [
+        "ຄ່າເຊົ່າຫ້ອງ / ຄ່າເຊົ່າເຮືອນ",
+        "ຄ່ານ້ຳ - ຄ່າໄຟຟ້າ",
+        "ຄ່າອິນເຕີເນັດ / ໂທລະສັບ",
+        "ຄ່າຜ່ອນ / ໜີ້ສິນປະຈຳເດືອນ",
+        "ເງິນເກັບ / ລົງທຶນ"
+      ]
+    };
+
+    // โครงสร้างข้อมูลเก็บแยกตามเดือน: { "2026-11": { salary: 3500000, expenses: [...] } }
+    let plannerData = JSON.parse(localStorage.getItem("monthly_salary_planner")) || {};
+
+    function getCurrentMonthStr() {
+      return new Date().toISOString().slice(0, 7);
+    }
+
+    function getDefaultDateForMonth(monthStr) {
+      const today = new Date().toISOString().split("T")[0];
+      if (today.startsWith(monthStr)) return today;
+      return monthStr + "-01";
+    }
+
+    let selectedMonth = getCurrentMonthStr();
+
+    function ensureMonthData(monthStr) {
+      if (!plannerData[monthStr]) {
+        plannerData[monthStr] = { salary: 0, expenses: [] };
+      }
+      return plannerData[monthStr];
+    }
+
+    function savePlannerData() {
+      localStorage.setItem("monthly_salary_planner", JSON.stringify(plannerData));
+    }
+
+    const formatKip = (num) => Number(num || 0).toLocaleString("en-US") + " ₭";
+
+    function updateCategoryOptions(selectedCat = null) {
+      const type = document.getElementById("exp-type").value;
+      const select = document.getElementById("exp-category");
+      select.innerHTML = categoriesByType[type]
+        .map(c => `<option value="${c}">${c}</option>`)
+        .join("");
+      if (selectedCat && categoriesByType[type].includes(selectedCat)) {
+        select.value = selectedCat;
+      }
+    }
+
+    function onMonthChange() {
+      selectedMonth = document.getElementById("selected-month").value || getCurrentMonthStr();
+      const monthObj = ensureMonthData(selectedMonth);
+      document.getElementById("salary-input").value = monthObj.salary || "";
+      document.getElementById("exp-date").value = getDefaultDateForMonth(selectedMonth);
+      cancelEditExpense();
+      renderAll();
+    }
+
+    function saveSalary(e) {
+      e.preventDefault();
+      const val = Number(document.getElementById("salary-input").value) || 0;
+      const monthObj = ensureMonthData(selectedMonth);
+      monthObj.salary = val;
+      savePlannerData();
+      renderAll();
+      showToast("✅ ບັນທຶກເງິນເດືອນຂອງເດືອນ " + selectedMonth + " ແລ້ວ");
+    }
+
+    function saveExpense(e) {
+      e.preventDefault();
+      const editId = document.getElementById("edit-exp-id").value;
+      const monthObj = ensureMonthData(selectedMonth);
+
+      const entry = {
+        type: document.getElementById("exp-type").value,
+        category: document.getElementById("exp-category").value,
+        amount: Number(document.getElementById("exp-amount").value),
+        date: document.getElementById("exp-date").value,
+        note: document.getElementById("exp-note").value.trim()
+      };
+
+      if (!entry.amount || entry.amount <= 0) {
+        showToast("⚠️ ກະລຸນາປ້ອນຈຳນວນເງິນໃຫ້ຖືກຕ້ອງ");
+        return;
+      }
+
+      if (editId) {
+        const idx = monthObj.expenses.findIndex(x => x.id === Number(editId));
+        if (idx !== -1) {
+          monthObj.expenses[idx] = { id: Number(editId), ...entry };
+          showToast("✅ ອັບເດດລາຍການໃຊ້ຈ່າຍແລ້ວ");
+        }
+        cancelEditExpense();
+      } else {
+        monthObj.expenses.unshift({ id: Date.now(), ...entry });
+        document.getElementById("exp-amount").value = "";
+        document.getElementById("exp-note").value = "";
+        showToast("✅ ເພີ່ມລາຍການໃຊ້ຈ່າຍແລ້ວ");
+      }
+
+      savePlannerData();
+      renderAll();
+    }
+
+    function startEditExpense(id) {
+      const monthObj = ensureMonthData(selectedMonth);
+      const item = monthObj.expenses.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById("edit-exp-id").value = item.id;
+      document.getElementById("expense-form-title").textContent = "✏️ ແກ້ໄຂລາຍການໃຊ້ຈ່າຍ";
+      document.getElementById("exp-submit-btn").textContent = "💾 ບັນທຶກການແກ້ໄຂ";
+      document.getElementById("exp-cancel-btn").style.display = "inline-flex";
+
+      document.getElementById("exp-type").value = item.type || "daily";
+      updateCategoryOptions(item.category);
+      document.getElementById("exp-amount").value = item.amount;
+      document.getElementById("exp-date").value = item.date;
+      document.getElementById("exp-note").value = item.note || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cancelEditExpense() {
+      document.getElementById("edit-exp-id").value = "";
+      document.getElementById("expense-form-title").textContent = "🛒 2. ບັນທຶກລາຍການທີ່ໃຊ້ໄປ";
+      document.getElementById("exp-submit-btn").textContent = "+ ເພີ່ມລາຍຈ່າຍ";
+      document.getElementById("exp-cancel-btn").style.display = "none";
+      document.getElementById("exp-amount").value = "";
+      document.getElementById("exp-note").value = "";
+      document.getElementById("exp-date").value = getDefaultDateForMonth(selectedMonth);
+    }
+
+    function deleteExpense(id) {
+      if (confirm("ຕ້ອງການລຶບລາຍການນີ້ອອກຈາກເດືອນນີ້ແທ້ບໍ່?")) {
+        const monthObj = ensureMonthData(selectedMonth);
+        monthObj.expenses = monthObj.expenses.filter(x => x.id !== id);
+        if (document.getElementById("edit-exp-id").value === String(id)) {
+          cancelEditExpense();
+        }
+        savePlannerData();
+        renderAll();
+        showToast("🗑️ ລຶບລາຍການແລ້ວ");
+      }
+    }
+
+    function getDaysInMonth(monthStr) {
+      const [y, m] = monthStr.split("-").map(Number);
+      return new Date(y, m, 0).getDate();
+    }
+
+    function renderSummary() {
+      const monthObj = ensureMonthData(selectedMonth);
+      const salary = Number(monthObj.salary || 0);
+      const spent = monthObj.expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+      const remaining = salary - spent;
+
+      const pct = salary > 0 ? Math.round((spent / salary) * 100) : 0;
+      const barWidth = Math.min(100, Math.max(0, pct));
+
+      const totalDays = getDaysInMonth(selectedMonth);
+      const todayStr = new Date().toISOString().split("T")[0];
+      let divisorDays = totalDays;
+      let daysNote = `ຫານຈາກ ${totalDays} ມື້ຂອງເດືອນ`;
+
+      if (todayStr.startsWith(selectedMonth)) {
+        const currentDay = Number(todayStr.slice(8, 10));
+        const leftDays = Math.max(1, totalDays - currentDay + 1);
+        divisorDays = leftDays;
+        daysNote = `ຍັງເຫຼືອອີກ ${leftDays} ມື້ (ຮອດສິ້ນເດືອນ)`;
+      }
+
+      const dailyAvg = remaining > 0 ? Math.round(remaining / divisorDays) : 0;
+
+      document.getElementById("card-salary").textContent = formatKip(salary);
+      document.getElementById("card-month-label").textContent = `ປະຈຳເດືອນ ${selectedMonth}`;
+
+      document.getElementById("card-spent").textContent = formatKip(spent);
+      document.getElementById("card-spent-pct").textContent = salary > 0
+        ? `ຄິດເປັນ ${pct}% ຂອງເງິນເດືອນ`
+        : "ຍັງບໍ່ໄດ້ລະບຸເງິນເດືອນ";
+
+      const remEl = document.getElementById("card-remaining");
+      const statusEl = document.getElementById("card-status-text");
+      remEl.textContent = formatKip(remaining);
+
+      if (salary === 0 && spent === 0) {
+        remEl.style.color = "var(--text)";
+        statusEl.textContent = "ກະລຸນາປ້ອນເງິນເດືອນ";
+      } else if (remaining < 0) {
+        remEl.style.color = "var(--over)";
+        statusEl.textContent = `⚠️ ໃຊ້ເກີນເງິນເດືອນ ${formatKip(Math.abs(remaining))}`;
+      } else {
+        remEl.style.color = "var(--safe)";
+        statusEl.textContent = "✓ ຍັງມີເງິນເຫຼືອຮອດສິ້ນເດືອນ";
+      }
+
+      document.getElementById("card-daily-avg").textContent = formatKip(dailyAvg) + "/ມື້";
+      document.getElementById("card-days-note").textContent = daysNote;
+
+      // อัปเดตหลอดวัดการใช้เงินเดือน
+      const barEl = document.getElementById("progress-bar");
+      barEl.style.width = barWidth + "%";
+      if (pct >= 100) {
+        barEl.style.backgroundColor = "var(--over)";
+      } else if (pct >= 80) {
+        barEl.style.backgroundColor = "var(--warn)";
+      } else {
+        barEl.style.backgroundColor = "var(--safe)";
+      }
+
+      document.getElementById("progress-title").textContent = `ສະຖານະການໃຊ້ເງິນເດືອນ: ${pct}%`;
+      document.getElementById("progress-detail").textContent = salary > 0
+        ? `ໃຊ້ໄປ ${formatKip(spent)} / ເງິນເດືອນ ${formatKip(salary)}`
+        : "ປ້ອນເງິນເດືອນເພື່ອທຽບສັດສ່ວນການໃຊ້ຈ່າຍ";
+    }
+
+    function renderCategorySummary() {
+      const monthObj = ensureMonthData(selectedMonth);
+      const list = monthObj.expenses;
+      const totalSpent = list.reduce((s, i) => s + i.amount, 0);
+      const container = document.getElementById("category-summary");
+
+      if (totalSpent === 0) {
+        container.innerHTML = `<p style="font-size:12px; color:var(--muted); margin:0;">ຍັງບໍ່ມີລາຍການໃຊ້ຈ່າຍໃນເດືອນນີ້</p>`;
+        return;
+      }
+
+      const map = {};
+      list.forEach(item => {
+        map[item.category] = (map[item.category] || 0) + item.amount;
+      });
+
+      const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
+      container.innerHTML = sorted.map(([cat, amt]) => {
+        const share = Math.round((amt / totalSpent) * 100);
+        return `
+          <div class="cat-item">
+            <div class="cat-top">
+              <span>${cat} (${share}%)</span>
+              <span>${formatKip(amt)}</span>
+            </div>
+            <div class="cat-track">
+              <div class="cat-fill" style="width:${share}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderExpenses() {
+      const monthObj = ensureMonthData(selectedMonth);
+      const q = document.getElementById("search-exp").value.trim().toLowerCase();
+      const typeFilter = document.getElementById("filter-exp-type").value;
+      const tbody = document.getElementById("expense-tbody");
+
+      const filtered = monthObj.expenses
+        .filter(item => {
+          const matchType = typeFilter === "all" || item.type === typeFilter;
+          const matchQuery = !q ||
+            item.category.toLowerCase().includes(q) ||
+            (item.note || "").toLowerCase().includes(q);
+          return matchType && matchQuery;
+        })
+        .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+
+      document.getElementById("expense-count").textContent = `${filtered.length} ລາຍການ`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:24px;">ຍັງບໍ່ມີລາຍການໃຊ້ຈ່າຍໃນເດືອນນີ້</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const isFixed = item.type === "fixed";
+        return `
+          <tr>
+            <td style="white-space:nowrap;">${item.date}</td>
+            <td>
+              <span class="badge ${isFixed ? "badge-fixed" : "badge-daily"}">
+                ${isFixed ? "ຄົງທີ່" : "ປະຈຳວັນ"}
+              </span>
+            </td>
+            <td><strong>${item.category}</strong></td>
+            <td>${item.note || "-"}</td>
+            <td class="amount-expense">-${formatKip(item.amount)}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-outline btn-sm" onclick="startEditExpense(${item.id})">ແກ້ໄຂ</button>
+              <button class="btn btn-danger-outline btn-sm" onclick="deleteExpense(${item.id})">ລຶບ</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function exportMonthCSV() {
+      const monthObj = ensureMonthData(selectedMonth);
+      const headers = ["ວັນທີ", "ປະເພດ", "ໝວດໝູ່", "ລາຍລະອຽດ", "ຈຳນວນເງິນ(ກີບ)"];
+      const rows = monthObj.expenses.map(i => [
+        i.date,
+        i.type === "fixed" ? "ຄົງທີ່" : "ປະຈຳວັນ",
+        `"${i.category}"`,
+        `"${i.note || ""}"`,
+        i.amount
+      ]);
+      const csv = "\uFEFF" + [
+        `ເງິນເດືອນປະຈຳເດືອນ ${selectedMonth},${monthObj.salary || 0}`,
+        headers.join(","),
+        ...rows.map(r => r.join(","))
+      ].join("\n");
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `salary_plan_${selectedMonth}.csv`;
+      a.click();
+      showToast("📊 ດາວໂຫຼດໄຟລ໌ CSV ສຳເລັດ");
+    }
+
+    function backupAll() {
+      const blob = new Blob([JSON.stringify(plannerData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `salary_planner_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast("💾 ສຳຮອງຂໍ້ມູນທັງໝົດສຳເລັດ");
+    }
+
+    function restoreAll(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && typeof parsed === "object") {
+            plannerData = parsed;
+            savePlannerData();
+            onMonthChange();
+            showToast("📂 ກູ້ຄືນຂໍ້ມູນສຳເລັດ");
+          } else {
+            showToast("❌ ຮູບແບບໄຟລ໌ບໍ່ຖືກຕ້ອງ");
+          }
+        } catch {
+          showToast("❌ ບໍ່ສາມາດອ່ານໄຟລ໌ໄດ້");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function loadDemoMonth() {
+      const m = selectedMonth;
+      plannerData[m] = {
+        salary: 3500000,
+        expenses: [
+          { id: 101, type: "fixed", category: "ຄ່າເຊົ່າຫ້ອງ / ຄ່າເຊົ່າເຮືອນ", amount: 1000000, date: m + "-01", note: "ຄ່າຫ້ອງພັກປະຈຳເດືອນ" },
+          { id: 102, type: "fixed", category: "ຄ່ານ້ຳ - ຄ່າໄຟຟ້າ", amount: 250000, date: m + "-05", note: "ຄ່າໄຟຟ້າ" },
+          { id: 103, type: "daily", category: "ຄ່າອາຫານ & ເຄື່ອງດື່ມ", amount: 420000, date: m + "-10", note: "ຄ່າກິນປະຈຳອາທິດ" },
+          { id: 104, type: "daily", category: "ຄ່າເດີນທາງ / ນ້ຳມັນ", amount: 180000, date: m + "-15", note: "ເຕີມນ້ຳມັນລົດ" }
+        ]
+      };
+      savePlannerData();
+      document.getElementById("salary-input").value = 3500000;
+      renderAll();
+      showToast("🔄 ໂຫຼດຂໍ້ມູນຕົວຢ່າງເງິນເດືອນສຳເລັດ");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function renderAll() {
+      renderSummary();
+      renderCategorySummary();
+      renderExpenses();
+    }
+
+    // เริ่มต้นทำงาน
+    document.getElementById("selected-month").value = selectedMonth;
+    document.getElementById("exp-date").value = getDefaultDateForMonth(selectedMonth);
+    document.getElementById("salary-input").value = ensureMonthData(selectedMonth).salary || "";
+    updateCategoryOptions();
+    renderAll();
+  </script>
+</body>
+</html>
