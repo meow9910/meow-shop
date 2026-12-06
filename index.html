@@ -1,195 +1,239 @@
 <!DOCTYPE html>
-<html lang="lo" class="scroll-smooth">
+<html lang="lo">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MeowGourmet (ແມວແຊບ) - ຮ້ານອາຫານແມວພຣີມຽມອອນລາຍ</title>
+    <title>MeowGourmet (ແມວແຊບ) - ຮ້ານອາຫານແມວອອນລາຍຄົບວົງຈອນ</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Noto Sans Lao & Inter -->
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Lao & Modern Sans Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Noto Sans Lao', 'Inter', 'sans-serif'],
+                        sans: ['"Noto Sans Lao"', 'Inter', 'system-ui', 'sans-serif'],
                     },
                     colors: {
                         cream: {
                             50: '#FFFDF9',
                             100: '#FFF8EE',
-                            200: '#FDEEDB',
+                            200: '#FDEED9',
                         },
                         peach: {
                             100: '#FFE8D6',
-                            200: '#FFD1B3',
-                            400: '#FF9E66',
-                            500: '#FF7E36',
-                            600: '#E8651C',
+                            200: '#FFD0AD',
+                            300: '#FFB07A',
+                            400: '#FF8C42',
+                            500: '#F46A1F',
+                            600: '#D55210',
                         },
                         cocoa: {
                             700: '#5C4033',
-                            800: '#422B20',
-                            900: '#2E1C14',
+                            800: '#432E24',
+                            900: '#2B1D16',
                         }
                     }
                 }
             }
         }
     </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF8EE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFD0AD;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF8C42;
+        }
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float-soft {
+            animation: floatSoft 3.8s ease-in-out infinite;
+        }
+    </style>
 </head>
-<body class="bg-cream-50 text-cocoa-800 font-sans antialiased selection:bg-peach-200 selection:text-cocoa-900">
+<body class="bg-cream-50 text-cocoa-900 font-sans antialiased selection:bg-peach-200 selection:text-cocoa-900 overflow-x-hidden">
 
-    <!-- Toast Notification (ແທນການໃຊ້ alert) -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2.5 pointer-events-none max-w-sm"></div>
 
-    <!-- 1. Header & Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-peach-100 shadow-sm transition-all">
+    <!-- 1. Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-peach-200/60 shadow-2xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 gap-4">
-                <!-- Logo -->
-                <a href="#" class="flex items-center gap-3 group shrink-0">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-peach-400 to-peach-500 flex items-center justify-center text-white shadow-md shadow-peach-500/20 group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-cat text-2xl"></i>
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                <!-- Brand Logo -->
+                <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-peach-400 to-peach-600 text-white flex items-center justify-center shadow-md shadow-peach-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-paw text-lg sm:text-xl"></i>
                     </div>
                     <div>
-                        <span class="block text-xl font-bold tracking-tight text-cocoa-900 leading-none">Meow<span class="text-peach-500">Gourmet</span></span>
-                        <span class="text-xs font-medium text-cocoa-700/70">ແມວແຊບ • ອາຫານແມວຄັດພິເສດ</span>
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="font-bold text-lg sm:text-xl tracking-tight text-cocoa-900">MeowGourmet</span>
+                            <span class="text-xs sm:text-sm font-semibold text-peach-600">(ແມວແຊບ)</span>
+                        </div>
+                        <p class="text-[11px] text-cocoa-700/70 hidden sm:block">ໂພຊະນາການຄຸນນະພາບເພື່ອເຈົ້ານາຍ</p>
                     </div>
                 </a>
 
-                <!-- Desktop Navigation Links -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-cocoa-700">
-                    <a href="#" class="hover:text-peach-500 transition-colors">ໜ້າຫຼັກ</a>
-                    <a href="#products-section" onclick="selectCategory('dry')" class="hover:text-peach-500 transition-colors">ອາຫານເມັດ</a>
-                    <a href="#products-section" onclick="selectCategory('wet')" class="hover:text-peach-500 transition-colors">ອາຫານປຽກ</a>
-                    <a href="#products-section" onclick="selectCategory('treats')" class="hover:text-peach-500 transition-colors">ຂະໜົມແມວເລຍ</a>
-                    <a href="#products-section" onclick="selectCategory('kitten')" class="hover:text-peach-500 transition-colors">ສູດພິເສດ/ລູກແມວ</a>
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-cocoa-800">
+                    <a href="#top" class="hover:text-peach-600 transition-colors">ໜ້າຫຼັກ</a>
+                    <a href="#catalog-section" onclick="selectCategory('dry')" class="hover:text-peach-600 transition-colors">ອາຫານເມັດ</a>
+                    <a href="#catalog-section" onclick="selectCategory('wet')" class="hover:text-peach-600 transition-colors">ອາຫານປຽກ</a>
+                    <a href="#catalog-section" onclick="selectCategory('treats')" class="hover:text-peach-600 transition-colors">ຂະໜົມແມວເລຍ</a>
+                    <a href="#catalog-section" onclick="selectCategory('kitten')" class="hover:text-peach-600 transition-colors">ສູດພິເສດ/ລູກແມວ</a>
+                    <a href="#reviews-section" class="hover:text-peach-600 transition-colors">ຣີວິວຈາກທາດ</a>
                 </nav>
 
-                <!-- Search Bar & Cart Button -->
-                <div class="flex items-center gap-3 flex-1 max-w-md justify-end">
-                    <div class="relative w-full max-w-[240px] hidden sm:block">
-                        <input type="text" id="nav-search-input" placeholder="ຄົ້ນຫາອາຫານນ້ອງແມວ..." 
-                            class="w-full pl-10 pr-4 py-2 text-sm bg-cream-100 border border-peach-200/70 rounded-full focus:outline-none focus:ring-2 focus:ring-peach-400 focus:bg-white transition-all placeholder:text-cocoa-700/40">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-cocoa-700/50 text-sm"></i>
+                <!-- Search & Cart Actions -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Quick Search (Desktop) -->
+                    <div class="relative hidden md:block w-56 xl:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-cocoa-700/50 text-xs"></i>
+                        <input
+                            type="text"
+                            id="nav-search-input"
+                            placeholder="ຄົ້ນຫາອາຫານແມວ..."
+                            class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-cream-100 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400 focus:bg-white transition-all"
+                        >
                     </div>
 
-                    <!-- Cart Toggle Button -->
-                    <button onclick="toggleCart(true)" class="relative p-3 rounded-2xl bg-peach-100 hover:bg-peach-200 text-cocoa-900 transition-all active:scale-95 flex items-center gap-2 shrink-0" aria-label="ເປີດກະຕ່າສິນຄ້າ">
-                        <i class="fa-solid fa-basket-shopping text-lg text-peach-600"></i>
-                        <span class="hidden md:inline text-sm font-semibold">ກະຕ່າສິນຄ້າ</span>
-                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1.5 rounded-full bg-peach-500 text-white text-xs font-bold flex items-center justify-center shadow-sm">0</span>
+                    <!-- Cart Button -->
+                    <button
+                        type="button"
+                        onclick="openOrdersModal()"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-cream-100 hover:bg-peach-100 text-cocoa-900 border border-peach-200 text-xs sm:text-sm font-semibold transition-all active:scale-95"
+                        title="ປະຫວັດການສັ່ງຊື້"
+                    >
+                        <i class="fa-solid fa-clock-rotate-left text-peach-600"></i>
+                        <span>ຄຳສັ່ງຊື້</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="toggleCart(true)"
+                        class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-2xl bg-cocoa-900 hover:bg-cocoa-800 text-white text-xs sm:text-sm font-semibold shadow-md transition-all active:scale-95"
+                    >
+                        <i class="fa-solid fa-basket-shopping text-peach-300"></i>
+                        <span class="hidden sm:inline">ກະຕ່າສິນຄ້າ</span>
+                        <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-peach-500 text-white text-xs font-bold">
+                            0
+                        </span>
                     </button>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- 2. Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-cream-100 via-peach-100/60 to-cream-200 border-b border-peach-200/50">
-        <!-- Decorative Paw Prints -->
-        <div class="absolute top-10 left-10 text-peach-400/15 text-6xl -rotate-12 pointer-events-none"><i class="fa-solid fa-paw"></i></div>
-        <div class="absolute bottom-12 right-16 text-peach-400/15 text-7xl rotate-12 pointer-events-none"><i class="fa-solid fa-paw"></i></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <!-- Left Content -->
-                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-peach-200 text-peach-600 text-xs sm:text-sm font-semibold shadow-sm">
-                        <span class="w-2 h-2 rounded-full bg-peach-500 animate-ping"></span>
-                        ໂປຣໂມຊັ່ນເປີດຮ້ານໃໝ່! ໃສ່ໂຄ້ດ <span class="underline decoration-wavy font-bold">MEOW10</span> ສ່ວນຫຼຸດ 10%
+    <!-- 2. Hero Banner -->
+    <section id="top" class="relative overflow-hidden bg-gradient-to-b from-cream-100 via-peach-100/45 to-cream-50 pt-8 pb-14 sm:pt-12 sm:pb-20 border-b border-peach-200/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-peach-200 text-peach-600 text-xs font-semibold shadow-2xs">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>ສົ່ງຟຣີທົ່ວປະເທດເມື່ອສັ່ງຊື້ຄົບ 250,000 ກີບ</span>
                     </div>
 
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold text-cocoa-900 leading-tight">
-                        ຄາບອາຫານສຸດແຊບ <br>
-                        ເພື່ອ <span class="text-transparent bg-clip-text bg-gradient-to-r from-peach-500 to-amber-600">ເຈົ້ານາຍສີ່ຂາ</span> ທີ່ທ່ານຮັກ
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-cocoa-900 leading-tight">
+                        ອາຫານແມວຄຸນນະພາບພຣີມຽມ
+                        <span class="text-peach-600 block mt-1">ທີ່ເຈົ້ານາຍກິນແລ້ວຕ້ອງຟິນ!</span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-cocoa-700/85 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        ຄັດສັນອາຫານແມວເກຣດພຣີມຽມ ວັດຖຸດິບທຳມະຊາດ 100% ໂຊດຽມຕ່ຳ ບຳລຸງຂົນໃຫ້ງາມນຸ້ມ ພ້ອມຈັດສົ່ງຄວາມແຊບເຖິງໜ້າບ້ານທ່ານ ສົ່ງຟຣີເມື່ອຊື້ຄົບ 250,000 ກີບ!
+                    <p class="text-sm sm:text-base text-cocoa-700/85 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        ຄັດສັນວັດຖຸດິບແທ້ ໂປຣຕີນສູງ ບໍ່ເຕີມເກືອເກີນຄວາມຈຳເປັນ ພ້ອມສູດດູແລຂົນ ລະບົບຂັບຖ່າຍ ແລະ ລູກແມວ ຈັດສົ່ງໄວທັນໃຈທາດແມວທຸກບ້ານ.
                     </p>
 
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#products-section" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-semibold text-base shadow-lg shadow-peach-500/30 hover:shadow-peach-500/40 transition-all flex items-center justify-center gap-2.5 active:scale-95">
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                        <a href="#catalog-section" class="px-6 py-3.5 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-bold text-sm shadow-lg shadow-peach-500/25 transition-all flex items-center gap-2 active:scale-95">
+                            <i class="fa-solid fa-bag-shopping"></i>
                             <span>ເລືອກຊື້ອາຫານແມວ</span>
-                            <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                        <button id="hero-copy-btn" onclick="copyPromoCode('MEOW10')" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-cream-100 text-cocoa-800 border border-peach-200 font-medium text-sm sm:text-base transition-all flex items-center justify-center gap-2">
+
+                        <button
+                            type="button"
+                            onclick="copyPromoCode('MEOW10')"
+                            class="px-5 py-3.5 rounded-2xl bg-white hover:bg-cream-100 text-cocoa-900 border border-peach-300 font-semibold text-sm shadow-2xs transition-all flex items-center gap-2 active:scale-95"
+                        >
                             <i class="fa-solid fa-ticket text-peach-500"></i>
                             <span id="hero-copy-text">ຄັດລອກໂຄ້ດ MEOW10</span>
                         </button>
                     </div>
 
-                    <!-- Trust Badges -->
-                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-peach-200/60 max-w-lg mx-auto lg:mx-0 text-xs sm:text-sm text-cocoa-700">
-                        <div class="flex items-center gap-2 justify-center lg:justify-start">
-                            <i class="fa-solid fa-truck-fast text-peach-500 text-base"></i>
-                            <span>ສົ່ງຟຣີຄົບ 250,000 ກີບ</span>
+                    <!-- Trust Highlights -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 max-w-lg mx-auto lg:mx-0">
+                        <div class="bg-white/90 rounded-2xl p-3 border border-peach-100 text-center">
+                            <div class="text-base sm:text-lg font-bold text-cocoa-900">100%</div>
+                            <div class="text-[11px] text-cocoa-700/70">ວັດຖຸດິບຄຸນນະພາບ</div>
                         </div>
-                        <div class="flex items-center gap-2 justify-center lg:justify-start">
-                            <i class="fa-solid fa-shield-cat text-peach-500 text-base"></i>
-                            <span>ໂຊດຽມຕ່ຳ ປອດໄພ</span>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-peach-100 text-center">
+                            <div class="text-base sm:text-lg font-bold text-peach-600">0%</div>
+                            <div class="text-[11px] text-cocoa-700/70">ສານປຸງລົດເຄັມເກີນ</div>
                         </div>
-                        <div class="flex items-center gap-2 justify-center lg:justify-start">
-                            <i class="fa-solid fa-award text-peach-500 text-base"></i>
-                            <span>ຮັບປະກັນຄວາມແຊບ</span>
+                        <div class="bg-white/90 rounded-2xl p-3 border border-peach-100 text-center">
+                            <div class="text-base sm:text-lg font-bold text-cocoa-900">24/7</div>
+                            <div class="text-[11px] text-cocoa-700/70">ບໍລິການໃສ່ໃຈທາດ</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Hero Illustration Card -->
+                <!-- Hero Right Illustration -->
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full max-w-md">
-                        <div class="aspect-square rounded-[2.5rem] bg-gradient-to-tr from-peach-400 to-amber-300 p-6 sm:p-8 shadow-2xl shadow-peach-500/20 flex flex-col items-center justify-center text-white relative overflow-hidden">
-                            <!-- Cute SVG Cat Illustration -->
-                            <svg class="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-lg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Ears -->
-                                <path d="M45 85L35 30L80 58Z" fill="#FFF8EE" stroke="#422B20" stroke-width="6" stroke-linejoin="round"/>
-                                <path d="M155 85L165 30L120 58Z" fill="#FFF8EE" stroke="#422B20" stroke-width="6" stroke-linejoin="round"/>
-                                <path d="M48 75L42 42L70 60Z" fill="#FFB596"/>
-                                <path d="M152 75L158 42L130 60Z" fill="#FFB596"/>
-                                <!-- Head -->
-                                <ellipse cx="100" cy="112" rx="68" ry="56" fill="#FFF8EE" stroke="#422B20" stroke-width="6"/>
-                                <!-- Stripes -->
-                                <path d="M100 58V74M85 61L88 73M115 61L112 73" stroke="#FF9E66" stroke-width="5" stroke-linecap="round"/>
-                                <!-- Happy Eyes -->
-                                <path d="M64 106C68 98 78 98 82 106" stroke="#422B20" stroke-width="5" stroke-linecap="round"/>
-                                <path d="M118 106C122 98 132 98 136 106" stroke="#422B20" stroke-width="5" stroke-linecap="round"/>
-                                <!-- Cheeks -->
-                                <ellipse cx="62" cy="120" rx="10" ry="6" fill="#FFB596" opacity="0.7"/>
-                                <ellipse cx="138" cy="120" rx="10" ry="6" fill="#FFB596" opacity="0.7"/>
-                                <!-- Nose & Mouth -->
-                                <path d="M94 116H106L100 123Z" fill="#FF7E36"/>
-                                <path d="M100 123C100 131 89 133 85 127M100 123C100 131 111 133 115 127" stroke="#422B20" stroke-width="4.5" stroke-linecap="round"/>
-                                <!-- Whiskers -->
-                                <path d="M42 112L20 108M42 122L20 126M158 112L180 108M158 122L180 126" stroke="#422B20" stroke-width="4" stroke-linecap="round"/>
-                                <!-- Food Bowl -->
-                                <path d="M55 162H145L155 186H45L55 162Z" fill="#FF7E36" stroke="#422B20" stroke-width="5" stroke-linejoin="round"/>
-                                <path d="M72 162C80 150 92 152 100 156C108 152 120 150 128 162" fill="#D97706" stroke="#422B20" stroke-width="4"/>
-                            </svg>
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 rounded-[2.5rem] bg-gradient-to-br from-peach-200/80 via-cream-100 to-amber-100 border border-peach-200 shadow-xl flex items-center justify-center p-6 animate-float-soft">
+                        <svg viewBox="0 0 220 220" class="w-full h-full" aria-label="ຮູບປະກອບນ້ອງແມວໜ້າຮັກ">
+                            <!-- Soft Circle Backdrop -->
+                            <circle cx="110" cy="115" r="78" fill="#FFFDF9" opacity="0.85" />
+                            <!-- Left & Right Ears -->
+                            <path d="M54 96 L44 42 L92 68 Z" fill="#FF8C42" stroke="#2B1D16" stroke-width="5" stroke-linejoin="round" />
+                            <path d="M166 96 L176 42 L128 68 Z" fill="#FF8C42" stroke="#2B1D16" stroke-width="5" stroke-linejoin="round" />
+                            <path d="M58 86 L52 54 L82 70 Z" fill="#FFD0AD" />
+                            <path d="M162 86 L168 54 L138 70 Z" fill="#FFD0AD" />
+                            <!-- Cat Head -->
+                            <ellipse cx="110" cy="112" rx="64" ry="54" fill="#FFB07A" stroke="#2B1D16" stroke-width="5" />
+                            <!-- Happy Closed Eyes -->
+                            <path d="M76 106 Q86 96 96 106" fill="none" stroke="#2B1D16" stroke-width="4.5" stroke-linecap="round" />
+                            <path d="M124 106 Q134 96 144 106" fill="none" stroke="#2B1D16" stroke-width="4.5" stroke-linecap="round" />
+                            <!-- Rosy Cheeks -->
+                            <ellipse cx="72" cy="120" rx="10" ry="6" fill="#FF7A7A" opacity="0.45" />
+                            <ellipse cx="148" cy="120" rx="10" ry="6" fill="#FF7A7A" opacity="0.45" />
+                            <!-- Nose & Smile -->
+                            <polygon points="104,116 116,116 110,123" fill="#F46A1F" />
+                            <path d="M98 127 Q104 134 110 126 Q116 134 122 127" fill="none" stroke="#2B1D16" stroke-width="4" stroke-linecap="round" />
+                            <!-- Whiskers -->
+                            <line x1="42" y1="112" x2="64" y2="115" stroke="#2B1D16" stroke-width="3.5" stroke-linecap="round" />
+                            <line x1="42" y1="124" x2="64" y2="123" stroke="#2B1D16" stroke-width="3.5" stroke-linecap="round" />
+                            <line x1="178" y1="112" x2="156" y2="115" stroke="#2B1D16" stroke-width="3.5" stroke-linecap="round" />
+                            <line x1="178" y1="124" x2="156" y2="123" stroke="#2B1D16" stroke-width="3.5" stroke-linecap="round" />
+                            <!-- Food Bowl -->
+                            <path d="M68 172 L152 172 L142 194 L78 194 Z" fill="#F46A1F" stroke="#2B1D16" stroke-width="4.5" stroke-linejoin="round" />
+                            <ellipse cx="110" cy="172" rx="42" ry="8" fill="#FFD0AD" stroke="#2B1D16" stroke-width="4" />
+                        </svg>
 
-                            <div class="mt-3 text-center bg-cocoa-900/20 backdrop-blur-sm px-5 py-2 rounded-2xl">
-                                <p class="font-bold text-lg">ແຊບຈົນເຈົ້ານາຍຮ້ອງແມວ!</p>
-                                <p class="text-xs text-cream-100">ຄັດສັນໂພຊະນາການຄົບຖ້ວນໂດຍສັດຕະວະແພດ</p>
-                            </div>
-                        </div>
-
-                        <!-- Floating Review Card -->
-                        <div class="hidden sm:flex items-center gap-3 bg-white p-3.5 rounded-2xl shadow-xl border border-peach-100 absolute -bottom-5 -left-6">
-                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-lg">
-                                <i class="fa-solid fa-star"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold text-cocoa-900">4.9 / 5.0 ຄະແນນຣີວິວ</p>
-                                <p class="text-[11px] text-cocoa-700/70">ຈາກທາດແມວກວ່າ 2,500+ ບ້ານ</p>
-                            </div>
+                        <div class="absolute -bottom-3 -right-2 bg-white px-3.5 py-2 rounded-2xl shadow-lg border border-peach-200 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <span class="text-xs font-bold text-cocoa-900">ພ້ອມສົ່ງທຸກມື້</span>
                         </div>
                     </div>
                 </div>
@@ -197,299 +241,352 @@
         </div>
     </section>
 
-    <!-- 3. Category Filter & Product Catalog -->
-    <main id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <!-- Section Header -->
+    <!-- 3. Product Catalog & Filters -->
+    <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-                <span class="text-peach-600 font-semibold text-sm tracking-wide uppercase">Meow Menu</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-1">ເລືອກເມນູໂປຣດໃຫ້ນ້ອງແມວ</h2>
+                <span class="text-peach-600 font-semibold text-sm">ລາຍການສິນຄ້າຄຸນນະພາບ</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-1">ເລືອກເມນູແຊບໃຫ້ເຈົ້ານາຍ</h2>
             </div>
 
-            <!-- Search Input (Mobile & Desktop Filter) -->
-            <div class="relative w-full md:w-80">
-                <input type="text" id="main-search-input" placeholder="ຄົ້ນຫາອາຫານແມວ, ສ່ວນປະສົມ..." 
-                    class="w-full pl-11 pr-10 py-3 bg-white border border-peach-200 rounded-2xl text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-peach-400 transition-all">
-                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-peach-500"></i>
-                <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-cocoa-700/50 hover:text-cocoa-900">
-                    <i class="fa-solid fa-circle-xmark"></i>
-                </button>
-            </div>
-        </div>
+            <!-- Search & Sort Controls -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+                <div class="relative flex-1 sm:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-cocoa-700/50 text-xs"></i>
+                    <input
+                        type="text"
+                        id="main-search-input"
+                        placeholder="ຄົ້ນຫາຊື່ສິນຄ້າ ຫຼື ສູດ..."
+                        class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-peach-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-peach-400"
+                    >
+                    <button
+                        type="button"
+                        id="clear-search-btn"
+                        onclick="clearSearch()"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-cocoa-700/50 hover:text-cocoa-900 text-xs"
+                        aria-label="ລ້າງຄຳຄົ້ນຫາ"
+                    >
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
 
-        <!-- Category Filter Pills -->
-        <div id="category-filters" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-6 no-scrollbar">
-            <button data-category="all" class="category-btn active px-5 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap transition-all bg-peach-500 text-white shadow-md shadow-peach-500/20">
-                <i class="fa-solid fa-border-all mr-1.5"></i> ທັງໝົດ
-            </button>
-            <button data-category="dry" class="category-btn px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition-all bg-white text-cocoa-700 border border-peach-200/80 hover:bg-peach-100/60">
-                <i class="fa-solid fa-bowl-food mr-1.5 text-peach-500"></i> ອາຫານເມັດ
-            </button>
-            <button data-category="wet" class="category-btn px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition-all bg-white text-cocoa-700 border border-peach-200/80 hover:bg-peach-100/60">
-                <i class="fa-solid fa-fish mr-1.5 text-sky-500"></i> ອາຫານປຽກ
-            </button>
-            <button data-category="treats" class="category-btn px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition-all bg-white text-cocoa-700 border border-peach-200/80 hover:bg-peach-100/60">
-                <i class="fa-solid fa-ice-cream mr-1.5 text-pink-500"></i> ຂະໜົມແມວເລຍ
-            </button>
-            <button data-category="kitten" class="category-btn px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition-all bg-white text-cocoa-700 border border-peach-200/80 hover:bg-peach-100/60">
-                <i class="fa-solid fa-heart-pulse mr-1.5 text-emerald-500"></i> ສູດພິເສດ/ລູກແມວ
-            </button>
-        </div>
-
-        <!-- Product Count Info -->
-        <div class="flex items-center justify-between text-sm text-cocoa-700/75 mb-6">
-            <p>ສະແດງສິນຄ້າ <span id="product-count" class="font-bold text-cocoa-900">0</span> ລາຍການ</p>
-            <div class="flex items-center gap-2">
-                <label for="sort-select" class="hidden sm:inline">ລຽງຕາມ:</label>
-                <select id="sort-select" onchange="renderProducts()" class="bg-white border border-peach-200 rounded-xl px-3 py-1.5 text-sm text-cocoa-800 focus:outline-none focus:ring-2 focus:ring-peach-400">
-                    <option value="featured">ແນະນຳ</option>
+                <select
+                    id="sort-select"
+                    onchange="renderProducts()"
+                    class="px-4 py-2.5 text-sm bg-white border border-peach-200 rounded-2xl text-cocoa-800 font-medium focus:outline-none focus:ring-2 focus:ring-peach-400"
+                >
+                    <option value="featured">ແນະນຳ (Featured)</option>
                     <option value="price-asc">ລາຄາ: ຕ່ຳ ຫາ ສູງ</option>
                     <option value="price-desc">ລາຄາ: ສູງ ຫາ ຕ່ຳ</option>
                 </select>
             </div>
         </div>
 
-        <!-- 4. Product Grid -->
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Products will be injected here via JavaScript -->
-        </div>
-
-        <!-- Empty Search State -->
-        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-peach-100">
-            <div class="w-16 h-16 rounded-full bg-cream-100 text-peach-500 flex items-center justify-center mx-auto mb-4 text-3xl">
-                <i class="fa-solid fa-cat"></i>
-            </div>
-            <h3 class="text-lg font-bold text-cocoa-900">ບໍ່ພົບສິນຄ້າທີ່ຄົ້ນຫາ</h3>
-            <p class="text-sm text-cocoa-700/70 mt-1 mb-5">ລອງປ່ຽນຄຳຄົ້ນຫາ ຫຼື ເລືອກເບິ່ງສິນຄ້າທັງໝົດຂອງຮ້ານເບິ່ງເດີ້</p>
-            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-peach-500 text-white text-sm font-semibold hover:bg-peach-600 transition-colors">
-                ເບິ່ງສິນຄ້າທັງໝົດ
+        <!-- Category Tabs -->
+        <div class="flex items-center gap-2.5 overflow-x-auto pb-3 mb-8">
+            <button type="button" data-category="all" class="category-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-peach-500 text-white shadow-sm">
+                ທັງໝົດ
+            </button>
+            <button type="button" data-category="dry" class="category-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-cocoa-800 border border-peach-200 hover:bg-peach-100/60">
+                ອາຫານເມັດ
+            </button>
+            <button type="button" data-category="wet" class="category-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-cocoa-800 border border-peach-200 hover:bg-peach-100/60">
+                ອາຫານປຽກ
+            </button>
+            <button type="button" data-category="treats" class="category-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-cocoa-800 border border-peach-200 hover:bg-peach-100/60">
+                ຂະໜົມແມວເລຍ
+            </button>
+            <button type="button" data-category="kitten" class="category-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-cocoa-800 border border-peach-200 hover:bg-peach-100/60">
+                ສູດພິເສດ/ລູກແມວ
             </button>
         </div>
-    </main>
 
-    <!-- 6. Customer Reviews Section -->
-    <section id="reviews-section" class="bg-cream-100/80 border-y border-peach-200/50 py-14">
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Rendered by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-products-state" class="hidden text-center py-14 bg-white rounded-3xl border border-peach-100 mt-4">
+            <div class="w-16 h-16 rounded-full bg-peach-100 text-peach-500 flex items-center justify-center mx-auto text-2xl mb-3">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3 class="text-lg font-bold text-cocoa-900">ບໍ່ພົບສິນຄ້າທີ່ຄົ້ນຫາ</h3>
+            <p class="text-sm text-cocoa-700/70 mt-1">ລອງປ່ຽນຄຳຄົ້ນຫາ ຫຼື ເລືອກໝວດໝູ່ອື່ນເບິ່ງເດີ້</p>
+            <button type="button" onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-peach-500 hover:bg-peach-600 text-white text-sm font-semibold transition-colors">
+                ສະແດງສິນຄ້າທັງໝົດ
+            </button>
+        </div>
+    </section>
+
+    <!-- 4. Customer Reviews Section (Live Cloud Sync) -->
+    <section id="reviews-section" class="bg-cream-100/85 border-y border-peach-200/60 py-14 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-peach-600 font-semibold text-sm">ສຽງຕອບຮັບຈາກທາດແມວ</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-1">ເຈົ້ານາຍແຮັບປີ້ ທາດກໍມີຄວາມສຸກ</h2>
-                <p class="text-sm text-cocoa-700/75 mt-2">ຣີວິວຈິງຈາກລູກຄ້າທີ່ສັ່ງຊື້ອາຫານແມວກັບ MeowGourmet (ແມວແຊບ)</p>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="text-center md:text-left max-w-2xl">
+                    <div class="inline-flex flex-wrap items-center justify-center md:justify-start gap-2 mb-1">
+                        <span class="text-peach-600 font-semibold text-sm">ສຽງຕອບຮັບຈາກທາດແມວ</span>
+                        <span id="db-sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 text-amber-800 border border-amber-200">
+                            <span id="db-sync-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                            <span id="db-sync-text">ກຳລັງເຊື່ອມຕໍ່ຖານຂໍ້ມູນ...</span>
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-cocoa-900 mt-1">ເຈົ້ານາຍແຮັບປີ້ ທາດກໍມີຄວາມສຸກ</h2>
+                    <p class="text-sm text-cocoa-700/80 mt-2">
+                        ຄະແນນສະເລ່ຍ <span id="avg-rating-display" class="font-bold text-cocoa-900">5.0</span> / 5.0
+                        (ຈາກທັງໝົດ <span id="total-reviews-display" class="font-bold text-cocoa-900">3</span> ຣີວິວ)
+                    </p>
+                </div>
+
+                <div class="flex justify-center md:justify-end">
+                    <button type="button" onclick="openReviewModal()" class="px-6 py-3 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-semibold text-sm shadow-md shadow-peach-500/20 transition-all flex items-center gap-2 active:scale-95">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>ຂຽນຣີວິວໃຫ້ເຈົ້ານາຍ</span>
+                    </button>
+                </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Review 1 -->
-                <div class="bg-white p-6 rounded-3xl border border-peach-100 shadow-sm flex flex-col justify-between">
+            <!-- Inline Quick Review Form -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-peach-200/80 shadow-xs mb-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
-                        <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-sm text-cocoa-800 leading-relaxed">
-                            "ນ້ອງສົ້ມຢູ່ບ້ານກິນຍາກຫຼາຍ ແຕ່ພໍເປີດຊອງມູສປາທູນ່ານົມແບ້ຂອງ MeowGourmet ຄືແລ່ນມາຖ້າຕັ້ງແຕ່ຍັງບໍ່ທັນເທໃສ່ຖ້ວຍ ກິນໝົດກ້ຽງໃນ 2 ນາທີ!"
-                        </p>
+                        <h3 class="text-base sm:text-lg font-bold text-cocoa-900">ພິມຣີວິວຈາກທາດແມວໄດ້ບ່ອນນີ້ເລີຍ</h3>
+                        <p class="text-xs text-cocoa-700/75">ກົດສົ່ງແລ້ວຂໍ້ມູນຈະຂຶ້ນສະແດງໃນລາຍການດ້ານລຸ່ມທັນທີ</p>
                     </div>
-                    <div class="flex items-center gap-3 mt-5 pt-4 border-t border-cream-200">
-                        <div class="w-10 h-10 rounded-full bg-peach-100 text-peach-600 flex items-center justify-center font-bold">ມ</div>
-                        <div>
-                            <p class="text-sm font-bold text-cocoa-900">ນາງ ມິ້ນ & ນ້ອງຄຳປິວ</p>
-                            <p class="text-xs text-cocoa-700/60">ສັ່ງຊື້: ມູສປາທູນ່າປະສົມນົມແບ້</p>
-                        </div>
+                    <div id="inline-star-selector" class="flex items-center gap-1.5 text-xl text-amber-400 cursor-pointer">
+                        <i data-star="1" onclick="setReviewStars(1)" class="fa-solid fa-star transition-transform hover:scale-110"></i>
+                        <i data-star="2" onclick="setReviewStars(2)" class="fa-solid fa-star transition-transform hover:scale-110"></i>
+                        <i data-star="3" onclick="setReviewStars(3)" class="fa-solid fa-star transition-transform hover:scale-110"></i>
+                        <i data-star="4" onclick="setReviewStars(4)" class="fa-solid fa-star transition-transform hover:scale-110"></i>
+                        <i data-star="5" onclick="setReviewStars(5)" class="fa-solid fa-star transition-transform hover:scale-110"></i>
                     </div>
                 </div>
 
-                <!-- Review 2 -->
-                <div class="bg-white p-6 rounded-3xl border border-peach-100 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-sm text-cocoa-800 leading-relaxed">
-                            "ປ່ຽນມາໃຊ້ອາຫານເມັດສູດຄວບຄຸມກ້ອນຂົນໄດ້ 1 ເດືອນ ຮູ້ສຶກໄດ້ເລີຍວ່າຂົນນ້ອງນຸ້ມຂຶ້ນ ບໍ່ຄ່ອຍຮາກກ້ອນຂົນແລ້ວ ຮ້ານຫໍ່ເຄື່ອງດີຫຼາຍ ສົ່ງໄວສຸດໆ"
-                        </p>
+                <form onsubmit="submitInlineReview(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-end">
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-semibold text-cocoa-800 mb-1">ຊື່ທາດ & ນ້ອງແມວ</label>
+                        <input type="text" id="inline-review-author" required placeholder="ເຊັ່ນ: ນາງ ມິ້ນ & ນ້ອງຄຳປິວ" class="w-full px-3.5 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400">
                     </div>
-                    <div class="flex items-center gap-3 mt-5 pt-4 border-t border-cream-200">
-                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold">ກ</div>
-                        <div>
-                            <p class="text-sm font-bold text-cocoa-900">ທ້າວ ກ້ອງ & ນ້ອງໂອລ້ຽງ</p>
-                            <p class="text-xs text-cocoa-700/60">ສັ່ງຊື້: ໂຮລິສຕິກ ສູດຄວບຄຸມກ້ອນຂົນ</p>
-                        </div>
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-semibold text-cocoa-800 mb-1">ເມນູທີ່ສັ່ງຊື້</label>
+                        <select id="inline-review-product" required class="w-full px-3.5 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400"></select>
                     </div>
-                </div>
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-semibold text-cocoa-800 mb-1">ຂໍ້ຄວາມຣີວິວ</label>
+                        <input type="text" id="inline-review-comment" required placeholder="ພິມຄວາມປະທັບໃຈຂອງທາດແມວ..." class="w-full px-3.5 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400">
+                    </div>
+                    <div class="md:col-span-2">
+                        <button type="submit" id="inline-submit-review-btn" class="w-full py-2.5 px-4 rounded-xl bg-peach-500 hover:bg-peach-600 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>ສົ່ງຣີວິວ</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
 
-                <!-- Review 3 -->
-                <div class="bg-white p-6 rounded-3xl border border-peach-100 shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center gap-1 text-amber-400 text-sm mb-3">
-                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                        </div>
-                        <p class="text-sm text-cocoa-800 leading-relaxed">
-                            "ຂະໜົມແມວເລຍຖົງໃຫຍ່ຄຸ້ມຫຼາຍ ບໍ່ເຄັມເລີຍເພາະໂຊດຽມຕ່ຳ ສະບາຍໃຈເວລາໃຫ້ລາງວັນເດັກໆ ຢູ່ບ້ານ 3 ໂຕ ແນະນຳຮ້ານນີ້ເລີຍ ບໍລິການໜ້າຮັກຫຼາຍ"
-                        </p>
-                    </div>
-                    <div class="flex items-center gap-3 mt-5 pt-4 border-t border-cream-200">
-                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">ພ</div>
-                        <div>
-                            <p class="text-sm font-bold text-cocoa-900">ນາງ ແພວ & ແກ໊ງສາມແມວ</p>
-                            <p class="text-xs text-cocoa-700/60">ສັ່ງຊື້: ຄຣີມມີ້ແມວເລຍ ລົດແຊລມອນ</p>
-                        </div>
-                    </div>
-                </div>
+            <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Rendered by JavaScript -->
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-cocoa-900 text-cream-100 pt-12 pb-8">
+    <!-- 5. Footer -->
+    <footer class="bg-cocoa-900 text-cream-100 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-cocoa-700">
-                <!-- Brand Info -->
-                <div class="md:col-span-2 space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-peach-500 flex items-center justify-center text-white">
-                            <i class="fa-solid fa-cat text-xl"></i>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-peach-500 text-white flex items-center justify-center">
+                            <i class="fa-solid fa-paw"></i>
                         </div>
-                        <span class="text-xl font-bold text-white">Meow<span class="text-peach-400">Gourmet</span> (ແມວແຊບ)</span>
+                        <span class="font-bold text-lg">MeowGourmet (ແມວແຊບ)</span>
                     </div>
-                    <p class="text-sm text-cream-200/75 max-w-md leading-relaxed">
-                        ຮ້ານອາຫານແມວອອນລາຍທີ່ເຂົ້າໃຈເຈົ້ານາຍ ແລະ ທາດແມວຫຼາຍທີ່ສຸດ ຄັດສັນສະເພາະອາຫານຄຸນນະພາບດີ ປອດໄພ ບໍ່ມີສານປຸງແຕ່ງ ເພື່ອສຸຂະພາບທີ່ດີ ແລະ ອາຍຸທີ່ຍືນຍາວຂອງນ້ອງແມວ
+                    <p class="text-xs sm:text-sm text-cream-100/75 leading-relaxed">
+                        ຮ້ານອາຫານ ແລະ ຂະໜົມແມວຄຸນນະພາບສູງ ຄັດสรรສູດທີ່ເໝາະສົມກັບນ້ອງແມວທຸກໄວ ເພື່ອສຸຂະພາບທີ່ແຂງແຮງ ແລະ ຄວາມสุขໃນທຸກມື້.
                     </p>
-                    <div class="flex items-center gap-3 pt-1">
-                        <a href="#products-section" class="w-9 h-9 rounded-full bg-cocoa-800 hover:bg-peach-500 flex items-center justify-center text-white transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#products-section" class="w-9 h-9 rounded-full bg-cocoa-800 hover:bg-peach-500 flex items-center justify-center text-white transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#products-section" class="w-9 h-9 rounded-full bg-cocoa-800 hover:bg-peach-500 flex items-center justify-center text-white transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                    </div>
                 </div>
 
-                <!-- Quick Links -->
                 <div>
-                    <h4 class="font-bold text-white mb-4">ໝວດໝູ່ສິນຄ້າ</h4>
-                    <ul class="space-y-2.5 text-sm text-cream-200/75">
-                        <li><a href="#products-section" onclick="selectCategory('dry')" class="hover:text-peach-400 transition-colors">ອາຫານເມັດເກຣດໂຮລິສຕິກ</a></li>
-                        <li><a href="#products-section" onclick="selectCategory('wet')" class="hover:text-peach-400 transition-colors">ອາຫານປຽກ ແລະ ມູສ</a></li>
-                        <li><a href="#products-section" onclick="selectCategory('treats')" class="hover:text-peach-400 transition-colors">ຂະໜົມແມວເລຍໂຊດຽມຕ່ຳ</a></li>
-                        <li><a href="#products-section" onclick="selectCategory('kitten')" class="hover:text-peach-400 transition-colors">ອາຫານລູກແມວ ແລະ ສູດດູແລພິເສດ</a></li>
+                    <h4 class="font-bold text-sm text-peach-300 mb-3">ໝວດໝູ່ສິນຄ້າ</h4>
+                    <ul class="space-y-2 text-xs sm:text-sm text-cream-100/80">
+                        <li><a href="#catalog-section" onclick="selectCategory('dry')" class="hover:text-peach-300 transition-colors">ອາຫານເມັດເກຣດພຣີມຽມ</a></li>
+                        <li><a href="#catalog-section" onclick="selectCategory('wet')" class="hover:text-peach-300 transition-colors">ອາຫານປຽກມູສ & ເຢລລີ່</a></li>
+                        <li><a href="#catalog-section" onclick="selectCategory('treats')" class="hover:text-peach-300 transition-colors">ຂະໜົມແມວເລຍ & ຟຣີຊດຣາຍ</a></li>
+                        <li><a href="#catalog-section" onclick="selectCategory('kitten')" class="hover:text-peach-300 transition-colors">ສູດລູກແມວ & ດູແລສຸຂະພາບ</a></li>
                     </ul>
                 </div>
 
-                <!-- Contact Info -->
                 <div>
-                    <h4 class="font-bold text-white mb-4">ຕິດຕໍ່ MeowGourmet (ແມວແຊບ)</h4>
-                    <ul class="space-y-2.5 text-sm text-cream-200/75">
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-location-dot text-peach-400 mt-1"></i>
-                            <span>ບ້ານ ໂພນໄຊ, ເມືອງ ໄຊເສດຖາ, ນະຄອນຫຼວງວຽງຈັນ</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-phone text-peach-400"></i>
-                            <span>020 5588 9999 (ເປີດທຸກມື້ 09:00 - 20:00)</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-envelope text-peach-400"></i>
-                            <span>hello@meowgourmet.la</span>
-                        </li>
-                    </ul>
+                    <h4 class="font-bold text-sm text-peach-300 mb-3">ໂປຣໂມຊັນພິເສດ</h4>
+                    <p class="text-xs sm:text-sm text-cream-100/80 mb-3">
+                        ໃຊ້ໂຄ້ດ <span class="font-bold text-peach-300">MEOW10</span> ຫຼຸດ 10% ຫຼື <span class="font-bold text-peach-300">CATLOVER</span> ຫຼຸດ 15% ໃນໜ້າກະຕ່າສິນຄ້າ.
+                    </p>
+                    <p class="text-xs text-cream-100/60">ສົ່ງຟຣີເມື່ອຍອດສຸດທິຫຼັງຫັກສ່ວນຫຼຸດຄົບ 250,000 ກີບ.</p>
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-200/50 gap-2">
-                <p>&copy; 2026 MeowGourmet (ແມວແຊບ). ສະຫງວນລິຂະສິດ.</p>
-                <p>ອອກແບບດ້ວຍຮັກເພື່ອທາດແມວທຸກທ່ານ <i class="fa-solid fa-heart text-peach-500"></i></p>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream-100/60">
+                <span>© 2026 MeowGourmet (ແມວແຊບ). ສະຫງວນລິຂະສິດ.</span>
+                <span>ເຮັດດ້ວຍຄວາມຮັກເພື່ອທາດແມວທຸກຄົນ 🐾</span>
             </div>
         </div>
     </footer>
 
-    <!-- Product Detail Modal -->
-    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-peach-100 animate-fade-in">
-            <div id="modal-content">
-                <!-- Dynamic Modal Content -->
-            </div>
-        </div>
-    </div>
-
-    <!-- 5. Slide-over Cart Drawer -->
-    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-cocoa-900/50 backdrop-blur-xs hidden transition-opacity"></div>
-    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- 6. Slide-over Shopping Cart Drawer -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-cocoa-900/50 backdrop-blur-xs transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream-50 shadow-2xl border-l border-peach-200 transform translate-x-full transition-transform duration-300 flex flex-col">
         <!-- Drawer Header -->
-        <div class="px-6 py-5 bg-white border-b border-peach-100 flex items-center justify-between">
+        <div class="px-5 py-4 bg-white border-b border-peach-100 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-basket-shopping text-peach-500 text-xl"></i>
-                <h3 class="text-lg font-bold text-cocoa-900">ກະຕ່າສິນຄ້າຂອງທ່ານ</h3>
-                <span id="drawer-item-count" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-peach-100 text-peach-600">0 ຊິ້ນ</span>
+                <h3 class="font-bold text-lg text-cocoa-900">ກະຕ່າສິນຄ້າ</h3>
+                <span id="drawer-item-count" class="px-2.5 py-0.5 rounded-full bg-peach-100 text-peach-700 text-xs font-bold">0 ຊິ້ນ</span>
             </div>
-            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-cream-100 hover:bg-peach-100 text-cocoa-700 flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark text-lg"></i>
+            <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-cream-100 hover:bg-peach-100 text-cocoa-800 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
         <!-- Free Shipping Progress Bar -->
-        <div class="px-6 py-3 bg-peach-100/60 border-b border-peach-200/50">
-            <p id="shipping-progress-text" class="text-xs font-medium text-cocoa-800 mb-1.5">
-                ຊື້ເພີ່ມອີກ 250,000 ກີບ ເພື່ອຮັບສິດ<span class="font-bold text-peach-600">ສົ່ງຟຣີ!</span>
-            </p>
-            <div class="w-full h-2 bg-white rounded-full overflow-hidden">
-                <div id="shipping-progress-bar" class="h-full bg-gradient-to-r from-peach-400 to-peach-500 transition-all duration-300" style="width: 0%"></div>
+        <div class="px-5 py-3 bg-peach-100/50 border-b border-peach-200/50">
+            <p id="shipping-progress-text" class="text-xs text-cocoa-800 mb-1.5"></p>
+            <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-peach-200/60">
+                <div id="shipping-progress-bar" class="h-full bg-gradient-to-r from-peach-400 to-peach-600 rounded-full transition-all duration-300" style="width: 0%"></div>
             </div>
         </div>
 
-        <!-- Cart Items List -->
-        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-            <!-- Cart items injected here -->
-        </div>
+        <!-- Cart Items -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
 
-        <!-- Cart Summary & Checkout -->
-        <div id="cart-footer" class="bg-white border-t border-peach-100 p-6 space-y-4">
-            <!-- Promo Code Input -->
+        <!-- Drawer Footer: Promo & Summary -->
+        <div class="p-5 bg-white border-t border-peach-200/70 space-y-4">
+            <!-- Promo Input -->
             <div>
                 <div class="flex gap-2">
-                    <input type="text" id="promo-input" placeholder="ໃສ່ໂຄ້ດສ່ວນຫຼຸດ (ເຊັ່ນ MEOW10)" 
-                        class="flex-1 px-3.5 py-2 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400 uppercase">
-                    <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-cocoa-800 hover:bg-cocoa-900 text-white text-sm font-medium transition-colors">
-                        ໃຊ້ໂຄ້ດ
+                    <input
+                        type="text"
+                        id="promo-input"
+                        placeholder="ລະຫັດສ່ວນຫຼຸດ (ເຊັ່ນ MEOW10)"
+                        class="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-cream-50 border border-peach-200 rounded-xl uppercase focus:outline-none focus:ring-2 focus:ring-peach-400"
+                    >
+                    <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-cocoa-800 hover:bg-cocoa-900 text-white text-xs sm:text-sm font-semibold transition-colors">
+                        ນຳໃຊ້
                     </button>
                 </div>
-                <p id="promo-message" class="text-xs mt-1.5 hidden"></p>
+                <p id="promo-message" class="hidden text-xs mt-1.5"></p>
             </div>
 
-            <!-- Price Breakdown -->
-            <div class="space-y-2 text-sm border-t border-cream-200 pt-3">
-                <div class="flex justify-between text-cocoa-700">
-                    <span>ຍອດລວມສິນຄ້າ</span>
-                    <span id="subtotal-price" class="font-medium">0 ກີບ</span>
+            <!-- Totals -->
+            <div class="space-y-1.5 text-sm">
+                <div class="flex items-center justify-between text-cocoa-700/80">
+                    <span>ລາຄາສິນຄ້າລວມ</span>
+                    <span id="subtotal-price" class="font-semibold text-cocoa-900">0 ກີບ</span>
                 </div>
-                <div id="discount-row" class="hidden justify-between text-emerald-600 font-medium">
-                    <span>ສ່ວນຫຼຸດໂປຣໂມຊັ່ນ (<span id="applied-code-label"></span>)</span>
-                    <span id="discount-price">-0 ກີບ</span>
+                <div id="discount-row" class="hidden items-center justify-between text-emerald-600">
+                    <span>ສ່ວນຫຼຸດ (<span id="applied-code-label"></span>)</span>
+                    <span id="discount-price" class="font-semibold">-0 ກີບ</span>
                 </div>
-                <div class="flex justify-between text-cocoa-700">
-                    <span>ຄ່າຈັດສົ່ງ (ຟຣີເມື່ອຄົບ 250,000 ກີບ)</span>
-                    <span id="shipping-price" class="font-medium">25,000 ກີບ</span>
+                <div class="flex items-center justify-between text-cocoa-700/80">
+                    <span>ຄ່າຈັດສົ່ງ</span>
+                    <span id="shipping-price" class="font-semibold text-cocoa-900">0 ກີບ</span>
                 </div>
-                <div class="flex justify-between text-base font-bold text-cocoa-900 pt-2 border-t border-cream-200">
-                    <span>ຍອດສຸດທິ</span>
+                <div class="flex items-center justify-between pt-2 border-t border-peach-100 text-base font-bold text-cocoa-900">
+                    <span>ຍອດຊຳລະສຸດທິ</span>
                     <span id="total-price" class="text-xl text-peach-600">0 ກີບ</span>
                 </div>
             </div>
 
-            <!-- Checkout Button -->
-            <button id="checkout-btn" onclick="openCheckoutModal()" class="w-full py-3.5 rounded-2xl bg-peach-500 hover:bg-peach-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold text-base shadow-lg shadow-peach-500/25 transition-all flex items-center justify-center gap-2 active:scale-98">
-                <span>ດຳເນີນການສັ່ງຊື້</span>
-                <i class="fa-solid fa-paw"></i>
+            <button
+                type="button"
+                id="checkout-btn"
+                onclick="openCheckoutModal()"
+                disabled
+                class="w-full py-3.5 rounded-2xl bg-peach-500 hover:bg-peach-600 disabled:bg-cocoa-700/20 disabled:cursor-not-allowed text-white font-bold text-sm shadow-lg shadow-peach-500/20 transition-all"
+            >
+                ດຳເນີນການສັ່ງຊື້
             </button>
         </div>
     </aside>
 
-    <!-- Checkout Success / Form Modal -->
-    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa-900/60 backdrop-blur-sm">
+    <!-- 7. Product Detail Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa-900/60 backdrop-blur-xs">
+        <div id="product-modal-card" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-peach-100"></div>
+    </div>
+
+    <!-- 8. Write Review Modal -->
+    <div id="review-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa-900/60 backdrop-blur-xs">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-peach-100">
-            <div id="checkout-modal-body">
-                <!-- Checkout form or success message -->
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-xl font-bold text-cocoa-900">ຂຽນຣີວິວຈາກທາດແມວ 🐾</h3>
+                <button type="button" onclick="closeReviewModal()" class="w-8 h-8 rounded-full bg-cream-100 text-cocoa-700 flex items-center justify-center hover:bg-peach-100 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
+            <form onsubmit="submitReview(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-cocoa-800 mb-1.5">ໃຫ້ຄະແນນຄວາມແຊບ</label>
+                    <div id="star-rating-selector" class="flex items-center gap-2 text-2xl text-amber-400 cursor-pointer">
+                        <i data-star="1" onclick="setReviewStars(1)" class="fa-solid fa-star transition-transform hover:scale-110"></i>
+                        <i data-star="2" onclick="setReviewStars(2)" class="fa-solid fa-star transition-transform hover:scale-110"></i>
+                        <i data-star="3" onclick="setReviewStars(3)" class="fa-solid fa-star transition-transform hover:scale-110"></i>
+                        <i data-star="4" onclick="setReviewStars(4)" class="fa-solid fa-star transition-transform hover:scale-110"></i>
+                        <i data-star="5" onclick="setReviewStars(5)" class="fa-solid fa-star transition-transform hover:scale-110"></i>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-cocoa-800 mb-1">ຊື່ທາດ & ຊື່ນ້ອງແມວ</label>
+                    <input type="text" id="review-author" required placeholder="ເຊັ່ນ: ນາງ ມິ້ນ & ນ້ອງຄຳປິວ" class="w-full px-4 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-cocoa-800 mb-1">ເມນູທີ່ເຈົ້ານາຍຊິມ</label>
+                    <select id="review-product" required class="w-full px-4 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-cocoa-800 mb-1">ຄວາມປະທັບໃຈ</label>
+                    <textarea id="review-comment" rows="3" required placeholder="ເລົ່າອາການຟິນຂອງເຈົ້ານາຍຫຼັງໄດ້ກິນ..." class="w-full px-4 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400"></textarea>
+                </div>
+                <button type="submit" id="submit-review-btn" class="w-full py-3.5 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-bold text-sm shadow-lg shadow-peach-500/25 transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>ສົ່ງຣີວິວຂຶ້ນລະບົບ</span>
+                </button>
+            </form>
         </div>
     </div>
 
-    <!-- JavaScript Application Logic -->
-    <script>
-        // --- 1. ຂໍ້ມູນສິນຄ້າ (Mock Product Catalog in Lao & LAK) ---
+    <!-- 9. Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa-900/60 backdrop-blur-xs">
+        <div id="checkout-modal-body" class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-peach-100"></div>
+    </div>
+
+    <!-- 10. Order History Modal -->
+    <div id="orders-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-cocoa-900/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] flex flex-col p-6 sm:p-8 shadow-2xl border border-peach-100">
+            <div class="flex items-center justify-between pb-4 border-b border-peach-100">
+                <div>
+                    <h3 class="text-xl font-bold text-cocoa-900">ປະຫວັດການສັ່ງຊື້ (Cloud Orders)</h3>
+                    <p id="orders-user-id-label" class="text-[11px] text-cocoa-700/70 mt-0.5 break-all"></p>
+                </div>
+                <button type="button" onclick="closeOrdersModal()" class="w-9 h-9 rounded-full bg-cream-100 hover:bg-peach-100 text-cocoa-800 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="orders-history-body" class="py-4 overflow-y-auto space-y-3.5 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- Application Logic & Cloud Database Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- Cloud Database Configuration ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'meow-gourmet-lao';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' && __firebase_config ? JSON.parse(__firebase_config) : null;
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+
+        // --- 1. Product Catalog in Lao & LAK ---
         const products = [
             {
                 id: 1,
@@ -504,7 +601,7 @@
                 icon: "fa-bowl-food",
                 iconColor: "text-orange-500",
                 shortDesc: "ໂປຣຕີນຈາກປາແຊລມອນແທ້ 40% ບຳລຸງຂົນງາມເງົາງາມ ຫຼຸດຂົນຫຼົ່ນ",
-                fullDesc: "ອາຫານເມັດເກຣດໂຮລິສຕິກປາສະຈາກທັນຍາພືດທີ່ກໍ່ໃຫ້ເກີດອາການແພ້ (Grain-Free) ອຸດົມໄປດ້ວຍ Omega 3 & 6 ຈາກນ້ຳມັນປາແຊລມອນນໍເວ ຊ່ວຍບຳລຸງຜິວໜັງ ແລະ ເສັ້ນຂົນໃຫ້ນຸ້ມສະຫຼວຍ ພ້ອມຄວບຄຸມປະລິມານໂຊດຽມ.",
+                fullDesc: "ອາຫານເມັດເກຣດໂຮລິສຕິກ ອຸດົມໄປດ້ວຍ Omega 3 & 6 ຈາກນ້ຳມັນປາແຊລມອນ ຊ່ວຍບຳລຸງຜິວໜັງ ແລະ ເສັ້ນຂົນໃຫ້ນຸ້ມສະຫຼວຍ ພ້ອມຄວບຄຸມປະລິມານໂຊດຽມ.",
                 ingredients: "ເນື້ອປາແຊລມອນອົບແຫ້ງ (40%), ມັນຝຣັ່ງ, ຖົ່ວລັນເຕົາ, ເຂົ້າກ້ອງ, ນ້ຳມັນປາແຊລມອນ, ວິຕາມິນ ແລະ ແຮ່ທາດ",
                 feedingGuide: "ແມວນ້ຳໜັກ 2-4 ກກ. ໃຫ້ 35-55 ກຣາມ/ມື້ • ແມວນ້ຳໜັກ 4-6 ກກ. ໃຫ້ 55-75 ກຣາມ/ມື້",
                 nutrition: ["ໂປຣຕີນ 34%", "ໄຂມັນ 16%", "ໄຟເບີ 4%", "ໂຊດຽມຕ່ຳ 0.25%"]
@@ -522,7 +619,7 @@
                 icon: "fa-leaf",
                 iconColor: "text-emerald-600",
                 shortDesc: "ເພີ່ມໄຟເບີທຳມະຊາດ ຊ່ວຍຂັບກ້ອນຂົນ ຫຼຸດກິ່ນຂັບຖ່າຍສຳລັບແມວລ້ຽງໃນເຮືອນ",
-                fullDesc: "ອອກແບບພິເສດສຳລັບນ້ອງແມວລ້ຽງລະບົບປິດ ຊ່ວຍເຜົາຜານພະລັງງານຢ່າງເໝາະສົມ ມີສານສະກັດຈາກຢັກຄາຊ່ວຍຫຼຸດກິ່ນຂັບຖ່າຍ ພ້ອມເຊລລູໂລສທຳມະຊາດຊ່ວຍດັກຈັບ ແລະ ຂັບກ້ອນຂົນອອກທາງລະບົບຂັບຖ່າຍ.",
+                fullDesc: "ອອກແບບພິເສດສຳລັບນ້ອງແມວລ້ຽງລະບົບປິດ ຊ່ວຍເຜົາຜານພະລັງງານຢ່າງເໝາະສົມ ມີສານສະກັດຈາກຢັກຄາຊ່ວຍຫຼຸດກິ່ນຂັບຖ່າຍ ພ້ອມເຍື່ອໃຍທຳມະຊາດຊ່ວຍຂັບກ້ອນຂົນ.",
                 ingredients: "ເນື້ອໄກ່ປົ່ນ, ເຂົ້າສາລີເຕັມເມັດ, ເຍື່ອໃຍພືດທຳມະຊາດ, ນ້ຳມັນດອກຕາເວັນ, ສານສະກັດຢັກຄາ, ທໍຣີນ",
                 feedingGuide: "ແບ່ງໃຫ້ກິນ 2 ຄາບຕໍ່ມື້ ພ້ອມກຽມນ້ຳສະອາດໄວ້ໃຫ້ນ້ອງແມວດື່ມຕະຫຼອດເວລາ",
                 nutrition: ["ໂປຣຕີນ 32%", "ໄຂມັນ 12%", "ໄຟເບີ 6.5%", "ສານສະກັດ Yucca"]
@@ -540,7 +637,7 @@
                 icon: "fa-fish",
                 iconColor: "text-sky-500",
                 shortDesc: "ມູສເນື້ອນຽນນຸ້ມ ຫອມກິ່ນນົມແບ້ ກະຕຸ້ນຄວາມຢາກອາຫານ",
-                fullDesc: "ເນື້ອປາທູນ່າຂາວແທ້ບົດລະອຽດຈົນເປັນເນື້ອມູສ ປະສົມນົມແບ້ແທ້ຍ່ອຍງ່າຍ ເໝາະສຳລັບແມວກິນຍາກ ແມວສູງອາຍຸ ຫຼື ນ້ອງແມວທີ່ຕ້ອງການເສີມນ້ຳໃນຮ່າງກາຍ ປາສະຈາກສານກັນບູດ ແລະ ເກືອ.",
+                fullDesc: "ເນື້ອປາທູນ່າຂາວແທ້ບົດລະອຽດຈົນເປັນເນື້ອມູສ ປະສົມນົມແບ້ແທ້ຍ່ອຍງ່າຍ ເໝາະສຳລັບແມວກິນຍາກ ແມວສູງອາຍຸ ຫຼື ນ້ອງແມວທີ່ຕ້ອງການເສີມນ້ຳໃນຮ່າງກາຍ.",
                 ingredients: "ເນື້ອປາທູນ່າຂາວ, ນົມແບ້ຜົງບໍລິສຸດ, ນ້ຳຊຸບປາໂອ, ທໍຣີນ, ວິຕາມິນ E",
                 feedingGuide: "ໃຫ້ກິນໄດ້ທັນທີ 1-2 ຊອງຕໍ່ມື້ ຫຼື ປະສົມກັບອາຫານເມັດເພື່ອເພີ່ມຄວາມແຊບ",
                 nutrition: ["ຄວາມຊຸ່ມ 82%", "ໂປຣຕີນ 11%", "ທໍຣີນເສີມສາຍຕາ", "ບໍ່ເຕີມເກືອ"]
@@ -558,7 +655,7 @@
                 icon: "fa-shrimp",
                 iconColor: "text-amber-600",
                 shortDesc: "ເນື້ອປາທູນ່າຕ່ອນໃຫຍ່ເຕັມຄຳ ທັອບປິ້ງກຸ້ງ ແລະ ຫອຍເຊລແທ້",
-                fullDesc: "ຄັດສັນເນື້ອປາທູນ່າສ່ວນທີ່ດີທີ່ສຸດ ໜຶ້ງຈົນສຸກຫອມໃນນ້ຳຊຸບປາໂອອົບແຫ້ງ ແລະ ເຢລລີ່ສາຫຼ່າຍທຳມະຊາດ ທັອບປິ້ງດ້ວຍກຸ້ງສົດ ແລະ ຫອຍເຊລ ເພີ່ມຄວາມຟິນທຸກຄາບອາຫານ.",
+                fullDesc: "ຄັດສັນເນື້ອປາທູນ່າສ່ວນທີ່ດີທີ່ສຸດ ໜຶ້ງຈົນສຸກຫອມໃນເຢລລີ່ສາຫຼ່າຍທຳມະຊາດ ທັອບປິ້ງດ້ວຍກຸ້ງສົດ ແລະ ຫອຍເຊລ ເພີ່ມຄວາມຟິນທຸກຄາບອາຫານ.",
                 ingredients: "ເນື້ອປາທູນ່າ, ກຸ້ງສົດ, ຫອຍເຊລ, ຜົງວຸ້ນສາຫຼ່າຍທຳມະຊາດ, ພຣີໄບໂອຕິກ",
                 feedingGuide: "ສຳລັບແມວອາຍຸ 3 ເດືອນຂຶ້ນໄປ ໃຫ້ກິນ 1-2 ຊອງຕໍ່ມື້ (ເກັບໃນຕູ້ເຢັນໄດ້ 48 ຊົ່ວໂມງຫຼັງເປີດຊອງ)",
                 nutrition: ["ໂປຣຕີນ 12%", "ໄຂມັນ 1.5%", "ວິຕາມິນ E", "Prebiotics"]
@@ -576,14 +673,14 @@
                 icon: "fa-ice-cream",
                 iconColor: "text-pink-500",
                 shortDesc: "ຂະໜົມແມວເລຍສູດໂຊດຽມຕ່ຳ ເສີມຄໍລາເຈນບຳລຸງຂໍ້ ແລະ ຂົນ",
-                fullDesc: "ຂະໜົມເລຍສຸດໂປຣດຂອງເຈົ້ານາຍ ຜະລິດຈາກເນື້ອປາແຊລມອນແທ້ 100% ປາສະຈາກສານປຸງລົດເຄັມ ປອດໄພຕໍ່ໝາກໄຂ່ຫຼັງ ເສີມຄໍລາເຈນ ແລະ ທໍຣີນ ໃຊ້ປ້ອນຢາ ຫຼື ເປັນລາງວັນຝຶກນ້ອງແມວໄດ້ສະບາຍໃຈ.",
+                fullDesc: "ຂະໜົມເລຍສຸດໂປຣດຂອງເຈົ້ານາຍ ຜະລິດຈາກເນື້ອປາແຊລມອນແທ້ ປາສະຈາກສານປຸງລົດເຄັມ ເສີມຄໍລາເຈນ ແລະ ທໍຣີນ ໃຊ້ປ້ອນຢາ ຫຼື ເປັນລາງວັນຝຶກນ້ອງແມວໄດ້ສະບາຍໃຈ.",
                 ingredients: "ເນື້ອປາແຊລມອນ, ນ້ຳຊຸບໄກ່, ຄໍລາເຈນເປບໄທດ໌, ທໍຣີນ, ວິຕາມິນ E",
                 feedingGuide: "ໃຫ້ເປັນອາຫານວ່າງ 1-3 ຊອງຕໍ່ມື້ (ຄວນໃຫ້ອາຫານຫຼັກຄຽງຄູ່ກັນເພື່ອໂພຊະນາການທີ່ຄົບຖ້ວນ)",
                 nutrition: ["ໂຊດຽມຕ່ຳ", "ຄໍລາເຈນເປບໄທດ໌", "ທໍຣີນ", "ບໍ່ມີສານກັນເສຍ"]
             },
             {
                 id: 6,
-                name: "ຟຣີຊດຣາຍ ອົກໄກ່ & ໄຂ່ແດງເຕົາ",
+                name: "ຟຣີຊດຣາຍ ອົກໄກ່ & ໄຂ່ແດງ",
                 category: "treats",
                 categoryName: "ຂະໜົມແມວເລຍ",
                 weight: "100 ກຣາມ (ກະປ໋ອງ)",
@@ -594,7 +691,7 @@
                 icon: "fa-drumstick-bite",
                 iconColor: "text-orange-600",
                 shortDesc: "ນະວັດຕະກຳຟຣີຊດຣາຍ ຄົງຄຸນຄ່າສານອາຫານຄົບ ກອບຫອມເຕັມຄຳ",
-                fullDesc: "ເນື້ອອົກໄກ່ປອດສານ ແລະ ໄຂ່ແດງສົດ ຜ່ານຂະບວນການແຊ່ແຂງສູນຍາກາດ (-40°C) ຊ່ວຍຮັກສາສານອາຫານ ແລະ ກິ່ນຫອມຕາມທຳມະຊາດໄວ້ຄົບຖ້ວນ ສາມາດໃຫ້ກິນຫຼິ້ນ ຫຼື ໂຮຍເທິງອາຫານເມັດໄດ້.",
+                fullDesc: "ເນື້ອອົກໄກ່ ແລະ ໄຂ່ແດງສົດ ຜ່ານຂະບວນການແຊ່ແຂງສູນຍາກາດ ຊ່ວຍຮັກສາສານອາຫານ ແລະ ກິ່ນຫອມຕາມທຳມະຊາດໄວ້ຄົບຖ້ວນ ໃຫ້ກິນຫຼິ້ນ ຫຼື ໂຮຍເທິງອາຫານເມັດໄດ້.",
                 ingredients: "ເນື້ອອົກໄກ່ສົດ 70%, ໄຂ່ແດງສົດ 30% (ບໍ່ມີສ່ວນປະສົມອື່ນ)",
                 feedingGuide: "ໃຫ້ເປັນລາງວັນ 5-10 ຕ່ອນຕໍ່ມື້ ຫຼື ແຊ່ນ້ຳອຸ່ນ 1 ນາທີເພື່ອໃຫ້ເນື້ອກັບມານຸ້ມຄືເນື້ອສົດ",
                 nutrition: ["ໂປຣຕີນສູງ 75%", "ວັດຖຸດິບທຳມະຊາດ 100%", "ບໍ່ແຕ່ງສີກິ່ນ", "ບຳລຸງຂົນ"]
@@ -612,7 +709,7 @@
                 icon: "fa-baby",
                 iconColor: "text-purple-500",
                 shortDesc: "ເມັດນ້ອຍຫຍ້ຳງ່າຍ ເສີມ DHA ແລະ ໂຄລອສຕຣຸ້ມສ້າງພູມຄຸ້ມກັນ",
-                fullDesc: "ສູດພັດທະນາການສົມໄວສຳລັບລູກແມວຫຼັງຢ່ານົມຈົນເຖິງອາຍຸ 1 ປີ ເມັດຂະໜາດນ້ອຍຫຍ້ຳງ່າຍ ອຸດົມໄປດ້ວຍ DHA ບຳລຸງສະໝອງ ແລະ ສາຍຕາ ພ້ອມນົມນ້ຳເຫຼືອງ (Colostrum) ເສີມສ້າງພູມຄຸ້ມກັນໃຫ້ແຂງແຮງ.",
+                fullDesc: "ສູດພັດທະນາການສົມໄວສຳລັບລູກແມວຫຼັງຢ່ານົມຈົນເຖິງອາຍຸ 1 ປີ ເມັດຂະໜາດນ້ອຍຫຍ້ຳງ່າຍ ອຸດົມໄປດ້ວຍ DHA ບຳລຸງສະໝອງ ແລະ ສາຍຕາ ພ້ອມນົມນ້ຳເຫຼືອງເສີມພູມຄຸ້ມກັນ.",
                 ingredients: "ເນື້ອໄກ່ ແລະ ປາທະເລ, ນົມນ້ຳເຫຼືອງ (Colostrum), ນ້ຳມັນປາທູນ່າ (DHA), ແຄລຊຽມ, ວິຕາມິນລວມ",
                 feedingGuide: "ສຳລັບລູກແມວອາຍຸ 1-12 ເດືອນ ໃຫ້ກິນ 3-4 ຄາບຕໍ່ມື້ (ສາມາດແຊ່ນ້ຳອຸ່ນໃຫ້ນຸ້ມສຳລັບລູກແມວຫັດກິນ)",
                 nutrition: ["ໂປຣຕີນ 38%", "DHA & EPA", "ແຄລຊຽມສູງ", "ເມັດນ້ອຍພິເສດ"]
@@ -630,18 +727,52 @@
                 icon: "fa-heart-pulse",
                 iconColor: "text-teal-600",
                 shortDesc: "ຄວບຄຸມສົມດຸນແຮ່ທາດ ຫຼຸດຄວາມສ່ຽງພະຍາດໜິ້ວ ແລະ ທາງເດີນປັດສະວະ",
-                fullDesc: "ອາຫານສູດດູແລສຸຂະພາບທາງເດີນປັດສະວະໂດຍສະເພາະ ຄວບຄຸມລະດັບແມກນີຊຽມ ແລະ ຟອສຟໍຣັສໃຫ້ຢູ່ໃນເກນເໝາະສົມ ປະສົມສານສະກັດແຄຣນເບີຣີ່ ຊ່ວຍຮັກສາຄ່າ pH ໃນປັດສະວະໃຫ້ສົມດຸນ.",
+                fullDesc: "ອາຫານສູດດູແລສຸຂະພາບທາງເດີນປັດສະວະໂດຍສະເພາະ ຄວບຄຸມລະດັບແມກນີຊຽມ ແລະ ຟອສຟໍຣັສໃຫ້ຢູ່ໃນເກນເໝາະສົມ ປະສົມສານສະກັດແຄຣນເບີຣີ່ ຊ່ວຍຮັກສາສົມດຸນ.",
                 ingredients: "ເນື້ອໄກ່ງວງ, ເຂົ້າບາເລ, ສານສະກັດແຄຣນເບີຣີ່, ດີແອລ-ເມໄທໂອນີນ, ໂອເມກ້າ 3",
                 feedingGuide: "ໃຫ້ກິນຕໍ່ເນື່ອງເປັນປະຈຳທຸກມື້ ຄວບຄູ່ກັບການກະຕຸ້ນໃຫ້ນ້ອງແມວດື່ມນ້ຳສະອາດຫຼາຍໆ",
                 nutrition: ["ຄວບຄຸມແມກນີຊຽມ", "ສານສະກັດແຄຣນເບີຣີ່", "ກະຕຸ້ນການດື່ມນ້ຳ", "ໂຊດຽມຄວບຄຸມ"]
             }
         ];
 
-        // --- 2. State Management ---
+        // --- 2. Default Reviews in Lao ---
+        const defaultSampleReviews = [
+            {
+                id: 'sample-1',
+                author: "ນາງ ມິ້ນ & ນ້ອງຄຳປິວ",
+                product: "ມູສປາທູນ່າເນື້ອຂາວປະສົມນົມແບ້",
+                rating: 5,
+                comment: "ນ້ອງສົ້ມຢູ່ບ້ານກິນຍາກຫຼາຍ ແຕ່ພໍເປີດຊອງມູສປາທູນ່ານົມແບ້ຂອງ MeowGourmet ຄືແລ່ນມາຖ້າຕັ້ງແຕ່ຍັງບໍ່ທັນເທໃສ່ຖ້ວຍ ກິນໝົດກ້ຽງໄວຫຼາຍ!",
+                createdAt: Date.now() - 86400000 * 3,
+                isSample: true
+            },
+            {
+                id: 'sample-2',
+                author: "ທ້າວ ກ້ອງ & ນ້ອງໂອລ້ຽງ",
+                product: "ສູດຄວບຄຸມກ້ອນຂົນ & ບຳລຸງຂົນ",
+                rating: 5,
+                comment: "ປ່ຽນມາໃຊ້ອາຫານເມັດສູດຄວບຄຸມກ້ອນຂົນໄດ້ 1 ເດືອນ ຮູ້ສຶກໄດ້ເລີຍວ່າຂົນນ້ອງນຸ້ມຂຶ້ນ ບໍ່ຄ່ອຍຮາກກ້ອນຂົນແລ້ວ ຮ້ານຫໍ່ເຄື່ອງດີຫຼາຍ ສົ່ງໄວສຸດໆ",
+                createdAt: Date.now() - 86400000 * 2,
+                isSample: true
+            },
+            {
+                id: 'sample-3',
+                author: "ນາງ ແພວ & ແກ໊ງສາມແມວ",
+                product: "ຄຣີມມີ້ແມວເລຍ ລົດແຊລມອນ & ຄໍລາເຈນ",
+                rating: 5,
+                comment: "ຂະໜົມແມວເລຍຖົງໃຫຍ່ຄຸ້ມຫຼາຍ ບໍ່ເຄັມເລີຍເພາະໂຊດຽມຕ່ຳ ສະບາຍໃຈເວລາໃຫ້ລາງວັນເດັກໆ ຢູ່ບ້ານ 3 ໂຕ ແນະນຳຮ້ານນີ້ເລີຍ",
+                createdAt: Date.now() - 86400000,
+                isSample: true
+            }
+        ];
+
+        // --- 3. State ---
         let currentCategory = 'all';
         let searchQuery = '';
-        let cart = JSON.parse(localStorage.getItem('meowGourmetCartLao')) || [];
-        let appliedPromo = null; // { code: 'MEOW10', rate: 0.10 }
+        let cart = [];
+        let appliedPromo = null;
+        let reviewsList = [...defaultSampleReviews];
+        let ordersList = [];
+        let selectedReviewStars = 5;
 
         const PROMO_CODES = {
             'MEOW10': { rate: 0.10, label: 'ຫຼຸດ 10% ຕ້ອນຮັບທາດໃໝ່' },
@@ -651,97 +782,174 @@
         const FREE_SHIPPING_THRESHOLD = 250000;
         const DEFAULT_SHIPPING_COST = 25000;
 
-        // Format currency in Lao Kip
         function formatLAK(amount) {
-            return `${amount.toLocaleString('en-US')} ກີບ`;
+            return `${Number(amount || 0).toLocaleString('en-US')} ກີບ`;
         }
 
-        // --- 3. Initialize App ---
-        document.addEventListener('DOMContentLoaded', () => {
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // --- 4. Initialization ---
+        document.addEventListener('DOMContentLoaded', async () => {
             setupEventListeners();
+            populateReviewProductDropdown();
+            setReviewStars(5);
             renderProducts();
+            renderReviews(reviewsList);
             updateCartUI();
+            await initCloudDatabase();
         });
 
+        async function initCloudDatabase() {
+            const badge = document.getElementById('db-sync-badge');
+            const dot = document.getElementById('db-sync-dot');
+            const text = document.getElementById('db-sync-text');
+
+            if (!firebaseConfig) {
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-700 border border-gray-200";
+                dot.className = "w-2 h-2 rounded-full bg-gray-400";
+                text.textContent = "ໂໝດທົດລອງ (Offline)";
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                const reviewsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
+                onSnapshot(reviewsColRef, (snapshot) => {
+                    const cloudReviews = [];
+                    snapshot.forEach((docSnap) => {
+                        cloudReviews.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+
+                    cloudReviews.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    reviewsList = cloudReviews.length > 0 ? cloudReviews : [...defaultSampleReviews];
+                    renderReviews(reviewsList);
+
+                    badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-100 text-emerald-800 border border-emerald-200";
+                    dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-ping";
+                    text.textContent = "ຊິງก์ຂໍ້ມູນສົດ (Live Sync)";
+                }, (error) => {
+                    console.error("Review sync error:", error);
+                    badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-red-100 text-red-800 border border-red-200";
+                    dot.className = "w-2 h-2 rounded-full bg-red-500";
+                    text.textContent = "ການເຊື່ອມຕໍ່ຂັດຂ້ອງ";
+                });
+
+                const ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+                onSnapshot(ordersColRef, (snapshot) => {
+                    const cloudOrders = [];
+                    snapshot.forEach((docSnap) => {
+                        cloudOrders.push({ docId: docSnap.id, ...docSnap.data() });
+                    });
+                    cloudOrders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    ordersList = cloudOrders;
+                    renderOrdersHistory();
+                }, (error) => {
+                    console.error("Orders sync error:", error);
+                });
+            } catch (error) {
+                console.error("Cloud database error:", error);
+                badge.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-red-100 text-red-800 border border-red-200";
+                dot.className = "w-2 h-2 rounded-full bg-red-500";
+                text.textContent = "ບໍ່ສາມາດເຊື່ອມຕໍ່ຖານຂໍ້ມູນ";
+            }
+        }
+
         function setupEventListeners() {
-            // Category buttons
             document.querySelectorAll('.category-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     selectCategory(btn.dataset.category);
                 });
             });
 
-            // Sync Search Inputs (Navbar & Main)
             const navSearch = document.getElementById('nav-search-input');
             const mainSearch = document.getElementById('main-search-input');
             const clearBtn = document.getElementById('clear-search-btn');
 
             const handleSearch = (val) => {
                 searchQuery = val.trim().toLowerCase();
-                navSearch.value = val;
-                mainSearch.value = val;
-                if (searchQuery.length > 0) {
-                    clearBtn.classList.remove('hidden');
-                } else {
-                    clearBtn.classList.add('hidden');
+                if (navSearch) navSearch.value = val;
+                if (mainSearch) mainSearch.value = val;
+                if (clearBtn) {
+                    clearBtn.classList.toggle('hidden', searchQuery.length === 0);
                 }
                 renderProducts();
             };
 
-            navSearch.addEventListener('input', (e) => handleSearch(e.target.value));
-            mainSearch.addEventListener('input', (e) => handleSearch(e.target.value));
+            if (navSearch) navSearch.addEventListener('input', (e) => handleSearch(e.target.value));
+            if (mainSearch) mainSearch.addEventListener('input', (e) => handleSearch(e.target.value));
         }
 
+        // --- 5. Product Filtering & Rendering ---
         function selectCategory(category) {
-            currentCategory = category;
+            currentCategory = category || 'all';
             document.querySelectorAll('.category-btn').forEach(btn => {
-                if (btn.dataset.category === category) {
-                    btn.className = "category-btn active px-5 py-2.5 rounded-2xl text-sm font-semibold whitespace-nowrap transition-all bg-peach-500 text-white shadow-md shadow-peach-500/20";
-                } else {
-                    btn.className = "category-btn px-5 py-2.5 rounded-2xl text-sm font-medium whitespace-nowrap transition-all bg-white text-cocoa-700 border border-peach-200/80 hover:bg-peach-100/60";
-                }
+                const isActive = btn.dataset.category === currentCategory;
+                btn.className = isActive
+                    ? "category-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-peach-500 text-white shadow-sm"
+                    : "category-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all bg-white text-cocoa-800 border border-peach-200 hover:bg-peach-100/60";
             });
             renderProducts();
         }
 
         function clearSearch() {
             searchQuery = '';
-            document.getElementById('nav-search-input').value = '';
-            document.getElementById('main-search-input').value = '';
-            document.getElementById('clear-search-btn').classList.add('hidden');
+            const navSearch = document.getElementById('nav-search-input');
+            const mainSearch = document.getElementById('main-search-input');
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (navSearch) navSearch.value = '';
+            if (mainSearch) mainSearch.value = '';
+            if (clearBtn) clearBtn.classList.add('hidden');
             renderProducts();
         }
 
         function resetFilters() {
+            currentCategory = 'all';
+            const sortSelect = document.getElementById('sort-select');
+            if (sortSelect) sortSelect.value = 'featured';
             clearSearch();
             selectCategory('all');
         }
 
-        // --- 4. Render Product Grid ---
         function renderProducts() {
-            const grid = document.getElementById('product-grid');
-            const emptyState = document.getElementById('empty-state');
-            const countEl = document.getElementById('product-count');
-            const sortVal = document.getElementById('sort-select').value;
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-products-state');
+            const sortSelect = document.getElementById('sort-select');
+            const sortMode = sortSelect ? sortSelect.value : 'featured';
 
             let filtered = products.filter(p => {
-                const matchCat = currentCategory === 'all' || p.category === currentCategory;
-                const matchSearch = p.name.toLowerCase().includes(searchQuery) ||
-                                    p.shortDesc.toLowerCase().includes(searchQuery) ||
-                                    p.ingredients.toLowerCase().includes(searchQuery) ||
-                                    p.badge.toLowerCase().includes(searchQuery) ||
-                                    p.categoryName.toLowerCase().includes(searchQuery);
-                return matchCat && matchSearch;
+                const matchesCategory = currentCategory === 'all' || p.category === currentCategory;
+                const matchesSearch = !searchQuery
+                    || p.name.toLowerCase().includes(searchQuery)
+                    || p.shortDesc.toLowerCase().includes(searchQuery)
+                    || p.categoryName.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
             });
 
-            // Sorting
-            if (sortVal === 'price-asc') {
-                filtered.sort((a, b) => a.price - b.price);
-            } else if (sortVal === 'price-desc') {
-                filtered.sort((a, b) => b.price - a.price);
+            if (sortMode === 'price-asc') {
+                filtered = [...filtered].sort((a, b) => a.price - b.price);
+            } else if (sortMode === 'price-desc') {
+                filtered = [...filtered].sort((a, b) => b.price - a.price);
             }
-
-            countEl.textContent = filtered.length;
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
@@ -751,127 +959,107 @@
 
             emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(product => `
-                <div class="group bg-white rounded-3xl border border-peach-100 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-peach-500/10 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <!-- Product Visual / Card Header -->
-                        <div class="relative h-48 bg-gradient-to-br ${product.bgGradient} p-6 flex items-center justify-center overflow-hidden">
-                            <!-- Badge -->
-                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold shadow-xs ${product.badgeColor}">
-                                ${product.badge}
-                            </span>
+                <article class="bg-white rounded-3xl border border-peach-100 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden">
+                    <div class="relative h-44 bg-gradient-to-br ${product.bgGradient} flex items-center justify-center p-6">
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold ${product.badgeColor} shadow-2xs">
+                            ${escapeHtml(product.badge)}
+                        </span>
+                        <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/85 text-cocoa-800 text-[11px] font-medium">
+                            ${escapeHtml(product.categoryName)}
+                        </span>
+                        <div class="w-20 h-20 rounded-3xl bg-white/90 shadow-md flex items-center justify-center">
+                            <i class="fa-solid ${product.icon} text-4xl ${product.iconColor}"></i>
+                        </div>
+                    </div>
 
-                            <!-- Quick Detail Button -->
-                            <button onclick="openProductModal(${product.id})" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-cocoa-700 hover:text-peach-600 flex items-center justify-center shadow-sm transition-all" title="ເບິ່ງລາຍລະອຽດສິນຄ້າ">
-                                <i class="fa-solid fa-eye text-sm"></i>
-                            </button>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="text-xs text-cocoa-700/65 font-medium mb-1">${escapeHtml(product.weight)}</div>
+                        <h3 class="font-bold text-base text-cocoa-900 line-clamp-1">${escapeHtml(product.name)}</h3>
+                        <p class="text-xs text-cocoa-700/75 mt-1.5 line-clamp-2 leading-relaxed flex-1">
+                            ${escapeHtml(product.shortDesc)}
+                        </p>
 
-                            <!-- Product Icon Illustration -->
-                            <div onclick="openProductModal(${product.id})" class="cursor-pointer w-24 h-24 rounded-3xl bg-white/80 backdrop-blur-xs shadow-inner flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                                <i class="fa-solid ${product.icon} text-4xl ${product.iconColor}"></i>
+                        <div class="mt-4 pt-3 border-t border-peach-100 flex items-center justify-between gap-2">
+                            <span class="text-base sm:text-lg font-bold text-peach-600">${formatLAK(product.price)}</span>
+                            <div class="flex items-center gap-1.5">
+                                <button
+                                    type="button"
+                                    onclick="openProductModal(${product.id})"
+                                    class="px-3 py-2 rounded-xl bg-cream-100 hover:bg-peach-100 text-cocoa-800 text-xs font-semibold transition-colors"
+                                >
+                                    ລາຍລະອຽດ
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="addToCart(${product.id})"
+                                    class="px-3.5 py-2 rounded-xl bg-peach-500 hover:bg-peach-600 text-white text-xs font-bold shadow-xs transition-all active:scale-95 flex items-center gap-1"
+                                >
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>ໃສ່ກະຕ່າ</span>
+                                </button>
                             </div>
-
-                            <!-- Weight Pill -->
-                            <span class="absolute bottom-3 right-3.5 px-2.5 py-0.5 rounded-lg bg-white/85 text-cocoa-800 text-xs font-medium">
-                                ${product.weight}
-                            </span>
-                        </div>
-
-                        <!-- Product Info -->
-                        <div class="p-5">
-                            <span class="text-xs font-medium text-peach-600">${product.categoryName}</span>
-                            <h3 onclick="openProductModal(${product.id})" class="font-bold text-base text-cocoa-900 mt-1 line-clamp-1 cursor-pointer hover:text-peach-600 transition-colors">
-                                ${product.name}
-                            </h3>
-                            <p class="text-xs text-cocoa-700/75 mt-1.5 line-clamp-2 leading-relaxed">
-                                ${product.shortDesc}
-                            </p>
                         </div>
                     </div>
-
-                    <!-- Card Footer: Price & Actions -->
-                    <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2 border-t border-cream-100">
-                        <div>
-                            <span class="text-[11px] text-cocoa-700/60 block">ລາຄາ</span>
-                            <span class="text-base sm:text-lg font-bold text-cocoa-900">${formatLAK(product.price)}</span>
-                        </div>
-
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="openProductModal(${product.id})" class="px-2.5 py-2.5 rounded-xl bg-cream-100 hover:bg-peach-100 text-cocoa-800 text-xs font-semibold transition-colors">
-                                ລາຍລະອຽດ
-                            </button>
-                            <button onclick="addToCart(${product.id})" class="px-3.5 py-2.5 rounded-xl bg-peach-500 hover:bg-peach-600 text-white text-xs font-bold shadow-sm shadow-peach-500/20 flex items-center gap-1 transition-all active:scale-95">
-                                <i class="fa-solid fa-plus"></i>
-                                <span>ເພີ່ມ</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                </article>
             `).join('');
         }
 
-        // --- 5. Product Detail Modal ---
         function openProductModal(productId) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
 
             const modal = document.getElementById('product-modal');
-            const content = document.getElementById('modal-content');
+            const card = document.getElementById('product-modal-card');
 
-            content.innerHTML = `
-                <div class="relative bg-gradient-to-br ${product.bgGradient} p-8 flex flex-col items-center justify-center">
-                    <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-cocoa-800 flex items-center justify-center shadow-sm">
+            card.innerHTML = `
+                <div class="flex items-start justify-between gap-4 pb-4 border-b border-peach-100">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${product.bgGradient} flex items-center justify-center shrink-0">
+                            <i class="fa-solid ${product.icon} text-2xl ${product.iconColor}"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${product.badgeColor} mb-1">
+                                ${escapeHtml(product.badge)}
+                            </span>
+                            <h3 class="text-xl font-bold text-cocoa-900">${escapeHtml(product.name)}</h3>
+                            <p class="text-xs text-cocoa-700/70">${escapeHtml(product.categoryName)} • ${escapeHtml(product.weight)}</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="closeProductModal()" class="w-9 h-9 rounded-full bg-cream-100 hover:bg-peach-100 text-cocoa-800 flex items-center justify-center shrink-0">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
-                    <span class="px-3 py-1 rounded-full text-xs font-bold mb-4 ${product.badgeColor}">${product.badge}</span>
-                    <div class="w-24 h-24 rounded-3xl bg-white shadow-md flex items-center justify-center">
-                        <i class="fa-solid ${product.icon} text-4xl ${product.iconColor}"></i>
+                </div>
+
+                <div class="py-5 space-y-4 text-sm text-cocoa-800">
+                    <p class="leading-relaxed">${escapeHtml(product.fullDesc)}</p>
+
+                    <div class="flex flex-wrap gap-2">
+                        ${product.nutrition.map(tag => `
+                            <span class="px-3 py-1 rounded-full bg-cream-100 border border-peach-200/70 text-xs font-semibold text-cocoa-800">
+                                ${escapeHtml(tag)}
+                            </span>
+                        `).join('')}
+                    </div>
+
+                    <div class="bg-cream-50 p-4 rounded-2xl border border-peach-100 space-y-2 text-xs sm:text-sm">
+                        <div><strong class="text-cocoa-900">ສ່ວນປະກອບຫຼັກ:</strong> ${escapeHtml(product.ingredients)}</div>
+                        <div><strong class="text-cocoa-900">ວິທີການໃຫ້ອາຫານ:</strong> ${escapeHtml(product.feedingGuide)}</div>
                     </div>
                 </div>
-                <div class="p-6 sm:p-8 space-y-4">
+
+                <div class="pt-4 border-t border-peach-100 flex items-center justify-between gap-4">
                     <div>
-                        <div class="flex items-center justify-between text-xs font-semibold text-peach-600 mb-1">
-                            <span>${product.categoryName}</span>
-                            <span>ຂະໜາດບັນຈຸ: ${product.weight}</span>
-                        </div>
-                        <h3 class="text-xl sm:text-2xl font-bold text-cocoa-900">${product.name}</h3>
+                        <span class="text-xs text-cocoa-700/70 block">ລາຄາສິນຄ້າ</span>
+                        <span class="text-2xl font-bold text-peach-600">${formatLAK(product.price)}</span>
                     </div>
-
-                    <p class="text-sm text-cocoa-700 leading-relaxed">
-                        ${product.fullDesc}
-                    </p>
-
-                    <div class="bg-cream-100/80 p-3.5 rounded-2xl border border-peach-100 space-y-2 text-xs">
-                        <div>
-                            <span class="font-bold text-cocoa-900"><i class="fa-solid fa-bowl-rice text-peach-500 mr-1.5"></i>ສ່ວນປະສົມຫຼັກ:</span>
-                            <span class="text-cocoa-700">${product.ingredients}</span>
-                        </div>
-                        <div>
-                            <span class="font-bold text-cocoa-900"><i class="fa-solid fa-utensils text-peach-500 mr-1.5"></i>ວິທີການໃຫ້ອາຫານ:</span>
-                            <span class="text-cocoa-700">${product.feedingGuide}</span>
-                        </div>
-                    </div>
-
-                    <div>
-                        <h4 class="text-xs font-bold text-cocoa-900 uppercase tracking-wider mb-2">ຈຸດເດັ່ນດ້ານໂພຊະນາການ</h4>
-                        <div class="flex flex-wrap gap-2">
-                            ${product.nutrition.map(item => `
-                                <span class="px-3 py-1 rounded-xl bg-cream-100 border border-peach-200/70 text-xs font-medium text-cocoa-800">
-                                    <i class="fa-solid fa-check text-emerald-500 mr-1"></i>${item}
-                                </span>
-                            `).join('')}
-                        </div>
-                    </div>
-
-                    <div class="pt-4 border-t border-cream-200 flex items-center justify-between gap-4">
-                        <div>
-                            <span class="text-xs text-cocoa-700/70 block">ລາຄາຕໍ່ຊິ້ນ</span>
-                            <span class="text-xl sm:text-2xl font-bold text-peach-600">${formatLAK(product.price)}</span>
-                        </div>
-                        <button onclick="addToCart(${product.id}); closeProductModal();" class="px-6 py-3.5 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-bold text-sm shadow-lg shadow-peach-500/25 flex items-center gap-2 transition-all active:scale-95">
-                            <i class="fa-solid fa-basket-shopping"></i>
-                            <span>ເພີ່ມລົງກະຕ່າ</span>
-                        </button>
-                    </div>
+                    <button
+                        type="button"
+                        onclick="addToCart(${product.id}); closeProductModal();"
+                        class="px-6 py-3.5 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-bold text-sm shadow-lg shadow-peach-500/20 transition-all flex items-center gap-2"
+                    >
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span>ເພີ່ມລົງກະຕ່າ</span>
+                    </button>
                 </div>
             `;
 
@@ -885,44 +1073,195 @@
             modal.classList.remove('flex');
         }
 
-        // --- 6. Shopping Cart Logic ---
+        // --- 6. Reviews & Cloud Database ---
+        function populateReviewProductDropdown() {
+            const modalSelect = document.getElementById('review-product');
+            const inlineSelect = document.getElementById('inline-review-product');
+            const optionsHtml = products.map(p =>
+                `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`
+            ).join('');
+            if (modalSelect) modalSelect.innerHTML = optionsHtml;
+            if (inlineSelect) inlineSelect.innerHTML = optionsHtml;
+        }
+
+        function renderReviews(list) {
+            const grid = document.getElementById('reviews-grid');
+            const avgEl = document.getElementById('avg-rating-display');
+            const totalEl = document.getElementById('total-reviews-display');
+
+            const total = list.length;
+            const sum = list.reduce((acc, r) => acc + (Number(r.rating) || 5), 0);
+            const avg = total > 0 ? (sum / total).toFixed(1) : "5.0";
+
+            if (avgEl) avgEl.textContent = avg;
+            if (totalEl) totalEl.textContent = String(total);
+
+            grid.innerHTML = list.map(rev => {
+                const starsCount = Math.max(1, Math.min(5, Number(rev.rating) || 5));
+                const starsHtml = Array.from({ length: 5 }, (_, idx) =>
+                    `<i class="fa-solid fa-star ${idx < starsCount ? 'text-amber-400' : 'text-cocoa-700/20'}"></i>`
+                ).join('');
+
+                return `
+                    <article class="bg-white rounded-3xl p-6 border border-peach-100 shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-1 text-sm">${starsHtml}</div>
+                                ${rev.isSample
+                                    ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-cream-100 text-cocoa-700">ຕົວຢ່າງ</span>`
+                                    : `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">ຣີວິວຈິງ</span>`
+                                }
+                            </div>
+                            <p class="text-sm text-cocoa-800 leading-relaxed">"${escapeHtml(rev.comment)}"</p>
+                        </div>
+                        <div class="mt-5 pt-3.5 border-t border-peach-100">
+                            <div class="font-bold text-sm text-cocoa-900">${escapeHtml(rev.author)}</div>
+                            <div class="text-xs text-peach-600 font-medium mt-0.5">ຊື້: ${escapeHtml(rev.product)}</div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openReviewModal() {
+            selectedReviewStars = 5;
+            setReviewStars(5);
+            const modal = document.getElementById('review-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeReviewModal() {
+            const modal = document.getElementById('review-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setReviewStars(stars) {
+            selectedReviewStars = stars;
+            document.querySelectorAll('#star-rating-selector i, #inline-star-selector i').forEach(icon => {
+                const val = Number(icon.dataset.star);
+                icon.className = val <= stars
+                    ? "fa-solid fa-star text-amber-400 transition-transform hover:scale-110"
+                    : "fa-regular fa-star text-amber-300 transition-transform hover:scale-110";
+            });
+        }
+
+        async function saveReviewRecord({ author, product, comment, buttonEl }) {
+            if (!author || !comment) return;
+
+            const newReview = {
+                author,
+                product,
+                rating: selectedReviewStars,
+                comment,
+                createdAt: Date.now(),
+                isSample: false,
+                userId: currentUser ? currentUser.uid : 'guest'
+            };
+
+            if (buttonEl) {
+                buttonEl.disabled = true;
+                buttonEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i><span>ກຳລັງສົ່ງ...</span>';
+            }
+
+            try {
+                if (db && currentUser) {
+                    const reviewsColRef = collection(db, 'artifacts', appId, 'public', 'data', 'reviews');
+                    await addDoc(reviewsColRef, newReview);
+                } else {
+                    reviewsList = [{ id: 'local-' + Date.now(), ...newReview }, ...reviewsList];
+                    renderReviews(reviewsList);
+                }
+
+                showToast("ຂອບໃຈສຳລັບຣີວິວ! ຂໍ້ມູນຖືກສົ່ງຂຶ້ນລະບົບແລ້ວ 🐾");
+                return true;
+            } catch (error) {
+                console.error("Failed to submit review:", error);
+                showToast("ເກີດຂໍ້ຜິດພາດໃນການສົ່ງຣີວິວ ກະລຸນາລອງໃໝ່");
+                return false;
+            } finally {
+                if (buttonEl) {
+                    buttonEl.disabled = false;
+                    buttonEl.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>ສົ່ງຣີວິວ</span>';
+                }
+            }
+        }
+
+        async function submitInlineReview(e) {
+            e.preventDefault();
+            const authorInput = document.getElementById('inline-review-author');
+            const productSelect = document.getElementById('inline-review-product');
+            const commentInput = document.getElementById('inline-review-comment');
+            const submitBtn = document.getElementById('inline-submit-review-btn');
+
+            const ok = await saveReviewRecord({
+                author: authorInput.value.trim(),
+                product: productSelect.value,
+                comment: commentInput.value.trim(),
+                buttonEl: submitBtn
+            });
+
+            if (ok) {
+                authorInput.value = '';
+                commentInput.value = '';
+            }
+        }
+
+        async function submitReview(e) {
+            e.preventDefault();
+            const authorInput = document.getElementById('review-author');
+            const productSelect = document.getElementById('review-product');
+            const commentInput = document.getElementById('review-comment');
+            const submitBtn = document.getElementById('submit-review-btn');
+
+            const ok = await saveReviewRecord({
+                author: authorInput.value.trim(),
+                product: productSelect.value,
+                comment: commentInput.value.trim(),
+                buttonEl: submitBtn
+            });
+
+            if (submitBtn) {
+                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>ສົ່ງຣີວິວຂຶ້ນລະບົບ</span>';
+            }
+
+            if (ok) {
+                authorInput.value = '';
+                commentInput.value = '';
+                closeReviewModal();
+            }
+        }
+
+        // --- 7. Shopping Cart ---
         function addToCart(productId) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
 
-            const existingItem = cart.find(item => item.id === productId);
-            if (existingItem) {
-                existingItem.qty += 1;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
             } else {
                 cart.push({ ...product, qty: 1 });
             }
 
-            saveCart();
             updateCartUI();
             showToast(`ເພີ່ມ "${product.name}" ລົງກະຕ່າແລ້ວ 🐾`);
         }
 
         function updateQuantity(productId, delta) {
-            const itemIndex = cart.findIndex(item => item.id === productId);
-            if (itemIndex === -1) return;
-
-            cart[itemIndex].qty += delta;
-            if (cart[itemIndex].qty <= 0) {
-                cart.splice(itemIndex, 1);
+            const idx = cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
             }
-
-            saveCart();
             updateCartUI();
         }
 
         function removeFromCart(productId) {
             cart = cart.filter(item => item.id !== productId);
-            saveCart();
             updateCartUI();
-        }
-
-        function saveCart() {
-            localStorage.setItem('meowGourmetCartLao', JSON.stringify(cart));
         }
 
         function toggleCart(open) {
@@ -953,18 +1292,17 @@
                 appliedPromo = { code, ...PROMO_CODES[code] };
                 msgEl.textContent = `ໃຊ້ໂຄ້ດ ${code} ສຳເລັດ! (${PROMO_CODES[code].label})`;
                 msgEl.className = "text-xs mt-1.5 text-emerald-600 font-medium block";
-                updateCartUI();
             } else {
                 appliedPromo = null;
                 msgEl.textContent = "ບໍ່ພົບໂຄ້ດສ່ວນຫຼຸດນີ້ (ລອງໃຊ້ໂຄ້ດ MEOW10)";
                 msgEl.className = "text-xs mt-1.5 text-red-500 block";
-                updateCartUI();
             }
+            updateCartUI();
         }
 
         function updateCartUI() {
             const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-            document.getElementById('cart-badge').textContent = totalItems;
+            document.getElementById('cart-badge').textContent = String(totalItems);
             document.getElementById('drawer-item-count').textContent = `${totalItems} ຊິ້ນ`;
 
             const container = document.getElementById('cart-items-container');
@@ -978,7 +1316,7 @@
                         </div>
                         <h4 class="font-bold text-cocoa-900">ກະຕ່າຍັງວ່າງຢູ່ເລີຍແມວ~</h4>
                         <p class="text-xs text-cocoa-700/70 mt-1 max-w-xs">ເລືອກອາຫານແຊບໆ ໃຫ້ນ້ອງແມວຂອງທ່ານໄດ້ເລີຍ</p>
-                        <button onclick="toggleCart(false)" class="mt-5 px-5 py-2.5 rounded-xl bg-peach-500 text-white text-xs font-bold hover:bg-peach-600 transition-colors">
+                        <button type="button" onclick="toggleCart(false)" class="mt-5 px-5 py-2.5 rounded-xl bg-peach-500 text-white text-xs font-bold hover:bg-peach-600 transition-colors">
                             ໄປເລືອກສິນຄ້າ
                         </button>
                     </div>
@@ -987,24 +1325,24 @@
             } else {
                 checkoutBtn.disabled = false;
                 container.innerHTML = cart.map(item => `
-                    <div class="bg-white p-3.5 rounded-2xl border border-peach-100 shadow-xs flex items-center gap-3.5">
+                    <div class="bg-white p-3.5 rounded-2xl border border-peach-100 shadow-2xs flex items-center gap-3.5">
                         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${item.bgGradient} flex items-center justify-center shrink-0">
                             <i class="fa-solid ${item.icon} text-2xl ${item.iconColor}"></i>
                         </div>
                         <div class="flex-1 min-w-0">
                             <div class="flex items-start justify-between gap-2">
-                                <h4 class="text-sm font-bold text-cocoa-900 truncate">${item.name}</h4>
-                                <button onclick="removeFromCart(${item.id})" class="text-cocoa-700/40 hover:text-red-500 transition-colors" title="ລົບລາຍການ">
+                                <h4 class="text-sm font-bold text-cocoa-900 truncate">${escapeHtml(item.name)}</h4>
+                                <button type="button" onclick="removeFromCart(${item.id})" class="text-cocoa-700/40 hover:text-red-500 transition-colors" title="ລົບລາຍການ">
                                     <i class="fa-solid fa-trash-can text-xs"></i>
                                 </button>
                             </div>
-                            <p class="text-[11px] text-cocoa-700/60">${item.weight}</p>
+                            <p class="text-[11px] text-cocoa-700/60">${escapeHtml(item.weight)}</p>
                             <div class="flex items-center justify-between mt-2">
                                 <span class="text-sm font-bold text-peach-600">${formatLAK(item.price * item.qty)}</span>
                                 <div class="flex items-center gap-2 bg-cream-100 rounded-xl p-1">
-                                    <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white hover:bg-peach-100 text-cocoa-800 flex items-center justify-center text-xs font-bold shadow-2xs">-</button>
+                                    <button type="button" onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-white hover:bg-peach-100 text-cocoa-800 flex items-center justify-center text-xs font-bold">-</button>
                                     <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
-                                    <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-white hover:bg-peach-100 text-cocoa-800 flex items-center justify-center text-xs font-bold shadow-2xs">+</button>
+                                    <button type="button" onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-white hover:bg-peach-100 text-cocoa-800 flex items-center justify-center text-xs font-bold">+</button>
                                 </div>
                             </div>
                         </div>
@@ -1012,14 +1350,12 @@
                 `).join('');
             }
 
-            // Calculate Prices
             const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
             const discountAmount = appliedPromo ? Math.round(subtotal * appliedPromo.rate) : 0;
             const afterDiscount = subtotal - discountAmount;
             const shippingCost = subtotal === 0 ? 0 : (afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : DEFAULT_SHIPPING_COST);
             const grandTotal = afterDiscount + shippingCost;
 
-            // Update Free Shipping Bar
             const progressPct = Math.min(100, (afterDiscount / FREE_SHIPPING_THRESHOLD) * 100);
             document.getElementById('shipping-progress-bar').style.width = `${progressPct}%`;
             const progressText = document.getElementById('shipping-progress-text');
@@ -1031,11 +1367,10 @@
                 progressText.innerHTML = `ຊື້ເພີ່ມອີກ <span class="font-bold text-peach-600">${formatLAK(remain)}</span> ເພື່ອຮັບສິດ<span class="font-bold">ສົ່ງຟຣີ!</span>`;
             }
 
-            // Update Summary Numbers
             document.getElementById('subtotal-price').textContent = formatLAK(subtotal);
 
             const discountRow = document.getElementById('discount-row');
-            if (discountAmount > 0) {
+            if (discountAmount > 0 && appliedPromo) {
                 discountRow.classList.remove('hidden');
                 discountRow.classList.add('flex');
                 document.getElementById('applied-code-label').textContent = appliedPromo.code;
@@ -1049,7 +1384,7 @@
             document.getElementById('total-price').textContent = formatLAK(grandTotal);
         }
 
-        // --- 7. Checkout Flow ---
+        // --- 8. Checkout Flow ---
         function openCheckoutModal() {
             if (cart.length === 0) return;
             toggleCart(false);
@@ -1061,32 +1396,32 @@
             body.innerHTML = `
                 <div class="flex items-center justify-between mb-5">
                     <h3 class="text-xl font-bold text-cocoa-900">ຂໍ້ມູນຈັດສົ່ງໃຫ້ເຈົ້ານາຍ</h3>
-                    <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-cream-100 text-cocoa-700 flex items-center justify-center">
+                    <button type="button" onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-cream-100 text-cocoa-700 flex items-center justify-center">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
                 <form onsubmit="submitOrder(event)" class="space-y-4">
                     <div>
                         <label class="block text-xs font-semibold text-cocoa-800 mb-1">ຊື່ ແລະ ນາມສະກຸນ</label>
-                        <input type="text" required placeholder="ເຊັ່ນ: ທ້າວ ສົມຊາຍ ຮັກແມວ" class="w-full px-4 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400">
+                        <input type="text" id="order-name" required placeholder="ເຊັ່ນ: ທ້າວ ສົມຊາຍ ຮັກແມວ" class="w-full px-4 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-cocoa-800 mb-1">ເບີໂທລະສັບ</label>
-                        <input type="tel" required placeholder="020 XXXX XXXX" class="w-full px-4 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400">
+                        <input type="tel" id="order-phone" required placeholder="020 XXXX XXXX" class="w-full px-4 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-cocoa-800 mb-1">ທີ່ຢູ່ຈັດສົ່ງ</label>
-                        <textarea rows="2" required placeholder="ບ້ານ, ຮ່ອມ, ເມືອງ, ແຂວງ/ນະຄອນຫຼວງ" class="w-full px-4 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400"></textarea>
+                        <textarea id="order-address" rows="2" required placeholder="ບ້ານ, ຮ່ອມ, ເມືອງ, ແຂວງ/ນະຄອນຫຼວງ" class="w-full px-4 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400"></textarea>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-cocoa-800 mb-1">ໝາຍເຫດ (ຖ້າມີ)</label>
-                        <input type="text" placeholder="ເຊັ່ນ: ຝາກໄວ້ໜ້າບ້ານ, ໂທຫາກ່ອນສົ່ງ..." class="w-full px-4 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400">
+                        <input type="text" id="order-note" placeholder="ເຊັ່ນ: ຝາກໄວ້ໜ້າບ້ານ, ໂທຫາກ່ອນສົ່ງ..." class="w-full px-4 py-2.5 text-sm bg-cream-50 border border-peach-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-peach-400">
                     </div>
                     <div class="p-3.5 rounded-2xl bg-peach-100/60 flex items-center justify-between">
                         <span class="text-sm font-medium text-cocoa-800">ຍອດຊຳລະສຸດທິ</span>
-                        <span class="text-xl font-bold text-peach-600">${totalText}</span>
+                        <span class="text-xl font-bold text-peach-600">${escapeHtml(totalText)}</span>
                     </div>
-                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-bold text-base shadow-lg shadow-peach-500/25 transition-all">
+                    <button type="submit" id="confirm-order-btn" class="w-full py-3.5 rounded-2xl bg-peach-500 hover:bg-peach-600 text-white font-bold text-sm shadow-lg shadow-peach-500/25 transition-all">
                         ຢືນຢັນການສັ່ງຊື້
                     </button>
                 </form>
@@ -1096,31 +1431,81 @@
             modal.classList.add('flex');
         }
 
-        function submitOrder(e) {
+        async function submitOrder(e) {
             e.preventDefault();
-            const orderId = 'MG-' + Math.floor(100000 + Math.random() * 900000);
-            const body = document.getElementById('checkout-modal-body');
+            const confirmBtn = document.getElementById('confirm-order-btn');
+            const customerName = document.getElementById('order-name').value.trim();
+            const customerPhone = document.getElementById('order-phone').value.trim();
+            const customerAddress = document.getElementById('order-address').value.trim();
+            const customerNote = document.getElementById('order-note').value.trim();
 
-            // Clear Cart
+            const orderId = 'MG-' + Math.floor(100000 + Math.random() * 900000);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discountAmount = appliedPromo ? Math.round(subtotal * appliedPromo.rate) : 0;
+            const afterDiscount = subtotal - discountAmount;
+            const shippingCost = afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : DEFAULT_SHIPPING_COST;
+            const grandTotal = afterDiscount + shippingCost;
+
+            const orderRecord = {
+                orderId,
+                customerName,
+                customerPhone,
+                customerAddress,
+                customerNote,
+                items: cart.map(item => ({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    qty: item.qty
+                })),
+                subtotal,
+                discountAmount,
+                promoCode: appliedPromo ? appliedPromo.code : null,
+                shippingCost,
+                grandTotal,
+                status: 'pending',
+                createdAt: Date.now(),
+                userId: currentUser ? currentUser.uid : 'guest'
+            };
+
+            if (confirmBtn) {
+                confirmBtn.disabled = true;
+                confirmBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>ກຳລັງບັນທຶກຄຳສັ່ງຊື້...';
+            }
+
+            try {
+                if (db && currentUser) {
+                    const ordersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+                    await addDoc(ordersColRef, orderRecord);
+                } else {
+                    ordersList = [orderRecord, ...ordersList];
+                    renderOrdersHistory();
+                }
+            } catch (error) {
+                console.error("Failed to save order:", error);
+            }
+
             cart = [];
             appliedPromo = null;
-            document.getElementById('promo-input').value = '';
-            document.getElementById('promo-message').classList.add('hidden');
-            saveCart();
+            const promoInput = document.getElementById('promo-input');
+            const promoMsg = document.getElementById('promo-message');
+            if (promoInput) promoInput.value = '';
+            if (promoMsg) promoMsg.classList.add('hidden');
             updateCartUI();
 
+            const body = document.getElementById('checkout-modal-body');
             body.innerHTML = `
                 <div class="text-center py-4 space-y-4">
-                    <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-4xl animate-bounce">
+                    <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-4xl">
                         <i class="fa-solid fa-circle-check"></i>
                     </div>
                     <h3 class="text-2xl font-bold text-cocoa-900">ສັ່ງຊື້ສຳເລັດແລ້ວ!</h3>
                     <p class="text-sm font-medium text-peach-600">ຂອບໃຈທີ່ອຸດໜູນຮ້ານ ແມວແຊບ (MeowGourmet)</p>
                     <p class="text-sm text-cocoa-700/80">
-                        ລະຫັດການສັ່ງຊື້ຂອງທ່ານຄື <span class="font-bold text-cocoa-900">${orderId}</span><br>
-                        ພວກເຮົາກຳລັງກະກຽມຄວາມແຊບເພື່ອຈັດສົ່ງເຖິງເຈົ້ານາຍຂອງທ່ານໂດຍໄວ.
+                        ລະຫັດການສັ່ງຊື້ຂອງທ່ານຄື <span class="font-bold text-cocoa-900">${escapeHtml(orderId)}</span><br>
+                        ບັນທຶກຂໍ້ມູນລົງລະບົບຮຽບຮ້ອຍແລ້ວ ພວກເຮົາກຳລັງກະກຽມຄວາມແຊບເພື່ອຈັດສົ່ງເຖິງເຈົ້ານາຍຂອງທ່ານໂດຍໄວ.
                     </p>
-                    <button onclick="closeCheckoutModal()" class="w-full py-3 rounded-2xl bg-cocoa-800 hover:bg-cocoa-900 text-white font-semibold text-sm transition-colors mt-2">
+                    <button type="button" onclick="closeCheckoutModal()" class="w-full py-3 rounded-2xl bg-cocoa-800 hover:bg-cocoa-900 text-white font-semibold text-sm transition-colors mt-2">
                         ກັບສູ່ໜ້າຮ້ານຄ້າ
                     </button>
                 </div>
@@ -1133,7 +1518,66 @@
             modal.classList.remove('flex');
         }
 
-        // --- 8. Utilities (Clipboard & Toast Notification) ---
+        function openOrdersModal() {
+            const modal = document.getElementById('orders-modal');
+            const uidLabel = document.getElementById('orders-user-id-label');
+            if (uidLabel) {
+                uidLabel.textContent = currentUser ? `User ID: ${currentUser.uid}` : 'ໂໝດທົດລອງ (Local Session)';
+            }
+            renderOrdersHistory();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrdersModal() {
+            const modal = document.getElementById('orders-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderOrdersHistory() {
+            const body = document.getElementById('orders-history-body');
+            if (!body) return;
+
+            if (!ordersList || ordersList.length === 0) {
+                body.innerHTML = `
+                    <div class="text-center py-10 text-cocoa-700/70 text-sm">
+                        <i class="fa-solid fa-box-open text-3xl text-peach-400 mb-2"></i>
+                        <p>ຍັງບໍ່ມີປະຫວັດການສັ່ງຊື້ໃນລະບົບ</p>
+                    </div>
+                `;
+                return;
+            }
+
+            body.innerHTML = ordersList.map(ord => {
+                const itemsText = Array.isArray(ord.items)
+                    ? ord.items.map(i => `${escapeHtml(i.name)} x${Number(i.qty || 1)}`).join(', ')
+                    : '-';
+                const dateStr = ord.createdAt
+                    ? new Date(ord.createdAt).toLocaleString('lo-LA')
+                    : '';
+
+                return `
+                    <div class="p-4 rounded-2xl bg-cream-50 border border-peach-200/70 space-y-2 text-xs sm:text-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-cocoa-900">${escapeHtml(ord.orderId || '')}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">
+                                ${escapeHtml(ord.status || 'pending')}
+                            </span>
+                        </div>
+                        <div class="text-cocoa-800"><strong>ຜູ້ຮັບ:</strong> ${escapeHtml(ord.customerName || '')} (${escapeHtml(ord.customerPhone || '')})</div>
+                        <div class="text-cocoa-700/80"><strong>ທີ່ຢູ່:</strong> ${escapeHtml(ord.customerAddress || '')}</div>
+                        <div class="text-cocoa-700/80"><strong>ລາຍການ:</strong> ${itemsText}</div>
+                        <div class="pt-2 border-t border-peach-200/50 flex items-center justify-between">
+                            <span class="text-[11px] text-cocoa-700/60">${escapeHtml(dateStr)}</span>
+                            <span class="font-bold text-peach-600">${formatLAK(ord.grandTotal)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- 9. Utilities ---
         function copyPromoCode(code) {
             const tempInput = document.createElement('input');
             tempInput.value = code;
@@ -1142,7 +1586,8 @@
             document.execCommand('copy');
             document.body.removeChild(tempInput);
 
-            document.getElementById('promo-input').value = code;
+            const promoInput = document.getElementById('promo-input');
+            if (promoInput) promoInput.value = code;
 
             const heroBtnText = document.getElementById('hero-copy-text');
             if (heroBtnText) {
@@ -1159,7 +1604,7 @@
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = "bg-cocoa-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0";
-            toast.innerHTML = `<i class="fa-solid fa-paw text-peach-400"></i><span>${message}</span>`;
+            toast.innerHTML = `<i class="fa-solid fa-paw text-peach-400"></i><span>${escapeHtml(message)}</span>`;
 
             container.appendChild(toast);
             requestAnimationFrame(() => {
@@ -1171,6 +1616,30 @@
                 setTimeout(() => toast.remove(), 300);
             }, 2800);
         }
+
+        // Expose functions for inline event handlers
+        window.selectCategory = selectCategory;
+        window.clearSearch = clearSearch;
+        window.resetFilters = resetFilters;
+        window.renderProducts = renderProducts;
+        window.openProductModal = openProductModal;
+        window.closeProductModal = closeProductModal;
+        window.openReviewModal = openReviewModal;
+        window.closeReviewModal = closeReviewModal;
+        window.setReviewStars = setReviewStars;
+        window.submitInlineReview = submitInlineReview;
+        window.submitReview = submitReview;
+        window.addToCart = addToCart;
+        window.updateQuantity = updateQuantity;
+        window.removeFromCart = removeFromCart;
+        window.toggleCart = toggleCart;
+        window.applyPromoCode = applyPromoCode;
+        window.openCheckoutModal = openCheckoutModal;
+        window.submitOrder = submitOrder;
+        window.closeCheckoutModal = closeCheckoutModal;
+        window.openOrdersModal = openOrdersModal;
+        window.closeOrdersModal = closeOrdersModal;
+        window.copyPromoCode = copyPromoCode;
     </script>
 </body>
 </html>
